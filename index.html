@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PrintShop POS - Step 1</title>
+<style>
+:root{--n:#023047;--t:#209ebb;--s:#8ecae6;--y:#ffb701;--o:#fc8500;--bg:#f4f8fa;--line:#dce8ed;--mut:#6b7e88;--good:#24996d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#183440;font-family:Arial,system-ui,sans-serif;min-width:320px}button,input,select,textarea{font:inherit}button{cursor:pointer}input,select,textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px;outline:0;background:#fff}input:focus,select:focus,textarea:focus{border-color:var(--t);box-shadow:0 0 0 3px #209ebb22}textarea{min-height:70px;resize:vertical}
+.app{display:grid;grid-template-columns:235px 1fr;min-height:100vh}.side{background:#071b29;color:#c8dbe2;padding:18px 12px;position:sticky;top:0;height:100vh;overflow:auto}.brand{display:flex;gap:10px;align-items:center;padding:0 8px 18px;border-bottom:1px solid #ffffff18}.logo{width:35px;height:35px;display:grid;place-items:center;background:var(--s);color:var(--n);border-radius:10px;font-weight:900}.brand b{color:#fff}.brand small{display:block;color:#8da8b4;margin-top:3px}.owner{margin:14px 4px;padding:11px;border-radius:12px;background:#ffffff0b;font-size:12px}.nav{display:grid;gap:4px;margin-top:15px}.nav button{border:0;background:none;color:#b8cbd4;text-align:left;padding:11px;border-radius:9px;font-weight:700}.nav button:hover,.nav button.active{background:#2867cc;color:#fff}.note{font-size:10px;color:#7e9ca8;border-top:1px solid #ffffff16;margin:20px 8px;padding-top:14px;line-height:1.5}
+.main{min-width:0}.bar{height:65px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px}.bar b{color:var(--n)}.bar span{font-size:12px;color:var(--mut)}.menu{display:none;border:1px solid var(--line);background:#fff;border-radius:9px;width:38px;height:38px}.content{padding:27px}.view{display:none}.view.active{display:block}.head{display:flex;justify-content:space-between;gap:14px;align-items:start;margin-bottom:20px}.head h1{margin:0;color:var(--n);font-size:28px}.head p{margin:5px 0 0;color:var(--mut);font-size:13px}.btn{border:0;border-radius:9px;padding:11px 14px;font-weight:800}.btn.primary{background:#2563d9;color:#fff}.btn.secondary{background:#fff;color:var(--n);border:1px solid var(--line)}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px;box-shadow:0 6px 14px #0230470b;border-left:4px solid var(--t)}.card:nth-child(2){border-left-color:var(--o)}.card:nth-child(3){border-left-color:var(--t)}.card:nth-child(4){border-left-color:var(--y)}.card:nth-child(5){border-left-color:var(--n)}.card small{color:var(--mut);font-weight:800;text-transform:uppercase;font-size:10px}.card b{display:block;color:var(--n);font-size:21px;margin:11px 0 4px}.card span{font-size:10px;color:#81939b}.grid{display:grid;grid-template-columns:1.25fr .85fr;gap:17px;margin-top:18px}.panel,.filter{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 14px #0230470b}.panel-head{display:flex;justify-content:space-between;align-items:center;padding:15px;border-bottom:1px solid #edf3f5}.panel-head b{color:var(--n);font-size:15px}.panel-body{padding:15px}.wallet{display:flex;justify-content:space-between;align-items:center;padding:11px;border:1px solid #e6eff2;border-radius:10px;margin-bottom:9px;font-size:13px}.wallet b{color:var(--n)}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--t);margin-right:7px}.dot.c{background:var(--o)}.dot.m{background:var(--s)}.dot.b{background:var(--y)}.quick{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}.quick button{border:1px solid var(--line);background:#f9fdff;border-radius:11px;padding:13px;text-align:left;color:var(--n);font-weight:800}.quick small{display:block;font-weight:400;color:var(--mut);line-height:1.35;margin-top:5px}.filter{display:grid;grid-template-columns:1.5fr 170px 150px auto auto;gap:10px;padding:13px;margin-bottom:13px}.filter label,.field label{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.45px;color:var(--mut);font-weight:800;margin-bottom:5px}.tablebox{overflow:auto;background:#fff;border:1px solid var(--line);border-radius:14px}table{width:100%;border-collapse:collapse;min-width:780px}th{background:#f7fbfc;color:#57707b;text-transform:uppercase;font-size:10px;letter-spacing:.45px;text-align:left;padding:11px;border-bottom:1px solid var(--line)}td{font-size:12px;padding:11px;border-bottom:1px solid #edf3f5}.money{color:var(--n);font-weight:800}.tag{padding:5px 8px;border-radius:99px;font-weight:800;font-size:10px}.in{color:#17845c;background:#e8f8f1}.out{color:#2366a9;background:#eef7ff}.void{color:#b54747;background:#fcecec}.empty{text-align:center;color:var(--mut);padding:35px}.placeholder{background:#fff;border:1px dashed var(--line);border-radius:14px;padding:28px;max-width:620px}.placeholder h2{color:var(--n);margin:7px 0}.placeholder p{color:var(--mut);font-size:13px;line-height:1.5}
+.product-cards{margin-bottom:16px}.stock-badge{display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border-radius:99px;font-size:10px;font-weight:800}.stock-available{background:#e8f8f1;color:#17845c}.stock-low{background:#fff4db;color:#9a6900}.stock-none{background:#fcecec;color:#b54747}.mini-actions{display:flex;gap:6px}.mini-actions .btn{padding:6px 8px;font-size:11px}.product-title{font-weight:800;color:var(--n)}.subline{display:block;margin-top:3px;color:#83939b;font-size:10px}
+.pos-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(340px,.95fr);gap:17px}.pos-panel{min-width:0}.pos-search{margin-bottom:12px}.pos-product-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-height:560px;overflow:auto;padding-right:2px}.pos-product{min-height:126px;padding:13px;border:1px solid var(--line);border-radius:13px;background:#fff;text-align:left;box-shadow:0 5px 12px #0230470a}.pos-product:hover{border-color:var(--t);background:#f9fdff}.pos-product:disabled{cursor:not-allowed;opacity:.55;background:#f7f9fa}.pos-product b{display:block;color:var(--n);font-size:13px;line-height:1.25}.pos-product small{display:block;margin-top:6px;color:var(--mut);font-size:10px}.pos-product .pos-price{display:block;margin-top:10px;color:var(--t);font-size:15px;font-weight:900}.pos-cart-empty{padding:33px 15px;color:var(--mut);text-align:center;font-size:12px}.cart-table{width:100%;min-width:0}.cart-table th,.cart-table td{padding:9px 7px}.cart-table th{font-size:9px}.cart-item-name{display:block;color:var(--n);font-size:12px;font-weight:800}.cart-item-price{display:block;margin-top:3px;color:var(--mut);font-size:10px}.cart-qty{width:60px!important;height:32px!important;padding:4px!important;text-align:center}.cart-remove{border:0;background:#fff0f0;color:#ba4747;border-radius:7px;width:28px;height:28px;font-weight:900}.sale-summary{margin-top:13px;padding-top:12px;border-top:1px dashed var(--line)}.sale-summary-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:5px 0;font-size:12px}.sale-summary-row b{color:var(--n)}.sale-summary-row.total{margin-top:5px;padding-top:10px;border-top:2px solid var(--n);font-size:15px}.sale-summary-row.total b:last-child{color:var(--t);font-size:20px}.discount-input{width:104px!important;height:32px!important;padding:5px 7px!important;text-align:right}.pos-payment{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.pos-field.full{grid-column:1/-1}.pos-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.sales-history{margin-top:18px}.sale-status{display:inline-flex;padding:5px 8px;border-radius:99px;font-size:10px;font-weight:800}.sale-completed{background:#e8f8f1;color:#17845c}.sale-void{background:#fcecec;color:#b54747}
+.job-status{display:inline-flex;padding:5px 8px;border-radius:99px;font-size:10px;font-weight:800}.job-pending{background:#fff4db;color:#9a6900}.job-progress{background:#eef7ff;color:#2366a9}.job-ready{background:#e8f8f1;color:#17845c}.job-completed{background:#e8f8f1;color:#17845c}.job-cancelled{background:#fcecec;color:#b54747}.customer-name{font-weight:850;color:var(--n)}.customer-meta{display:block;margin-top:3px;color:#83939b;font-size:10px}.balance-due{font-weight:850;color:#bf6d00}.balance-paid{font-weight:850;color:#17845c}.job-actions{display:flex;gap:6px;flex-wrap:wrap}.job-actions .btn{padding:6px 8px;font-size:11px}.customer-summary{margin-bottom:16px}.status-select{min-width:130px!important}
+.report-filter{display:grid;grid-template-columns:1fr 1fr auto auto;gap:10px;align-items:end;padding:14px;margin-bottom:16px}.report-note{margin:0 0 15px;color:var(--mut);font-size:12px;line-height:1.45}.report-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:17px;margin-top:17px}.report-list{display:grid;gap:10px}.report-row{display:grid;grid-template-columns:minmax(100px,1fr) minmax(120px,2.1fr) auto;gap:10px;align-items:center;font-size:12px}.report-row b{color:var(--n)}.report-row small{color:var(--mut)}.bar-track{height:10px;border-radius:99px;background:#edf4f6;overflow:hidden}.bar-fill{height:100%;border-radius:99px;background:var(--t)}.bar-fill.orange{background:var(--o)}.bar-fill.yellow{background:var(--y)}.bar-fill.navy{background:var(--n)}.report-total{font-weight:850;color:var(--n);white-space:nowrap}.report-legend{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 13px;font-size:10px;color:var(--mut)}.report-legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;background:var(--t)}.report-legend i.orange{background:var(--o)}.report-legend i.yellow{background:var(--y)}.report-table-note{padding:12px 14px;margin-bottom:12px;border:1px solid #d2e5f3;border-radius:10px;background:#f0f8ff;color:#38627b;font-size:12px;line-height:1.45}.report-empty{padding:28px;color:var(--mut);text-align:center;font-size:12px}.report-period{color:var(--n);font-weight:850}.report-export{min-width:150px}
+.quote-status{display:inline-flex;padding:5px 8px;border-radius:99px;font-size:10px;font-weight:800}.quote-draft{background:#eef7ff;color:#2366a9}.quote-sent{background:#fff4db;color:#9a6900}.quote-approved{background:#e8f8f1;color:#17845c}.quote-converted{background:#e6f0ff;color:#1f5fb3}.quote-expired{background:#fcecec;color:#b54747}.quote-items-box{margin-top:14px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fbfeff}.quote-items-head{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap}.quote-items-head .field{flex:1;min-width:160px}.quote-line-table{width:100%;min-width:610px;margin-top:12px}.quote-line-table th,.quote-line-table td{padding:8px 7px}.quote-line-input{height:33px!important;padding:5px 7px!important}.quote-small-btn{min-height:33px;padding:6px 9px;font-size:11px}.quote-total-panel{margin-top:13px;padding-top:12px;border-top:1px dashed var(--line)}.quote-total-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 0;font-size:12px}.quote-total-row.total{padding-top:10px;margin-top:5px;border-top:2px solid var(--n);font-size:15px;font-weight:900}.quote-total-row.total b:last-child{color:var(--t);font-size:20px}.quote-discount{width:110px!important;height:32px!important;padding:5px 7px!important;text-align:right}.quote-preview{max-width:800px}.quote-document{padding:3px 0;color:#28424e}.quote-document h3{margin:0;color:var(--n);font-size:24px}.quote-document .quote-meta{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:17px 0;padding:14px;border:1px solid var(--line);border-radius:12px;background:#f9fdff;font-size:12px;line-height:1.55}.quote-document .quote-meta b{color:var(--n)}.quote-document table{min-width:0}.quote-document td,.quote-document th{padding:9px}.quote-document .quote-final{margin:16px 0 0 auto;max-width:300px}.quote-document .quote-final div{display:flex;justify-content:space-between;padding:5px 0;font-size:12px}.quote-document .quote-final .final-total{padding-top:10px;margin-top:5px;border-top:2px solid var(--n);font-size:17px;font-weight:900;color:var(--n)}.quote-document .terms{margin-top:18px;padding-top:14px;border-top:1px dashed var(--line);font-size:11px;line-height:1.5;color:var(--mut)}
+.modalbg{position:fixed;display:none;inset:0;background:#02304799;z-index:5;padding:16px;overflow:auto}.modalbg.show{display:grid;place-items:center}.modal{width:min(760px,100%);background:#fff;border-radius:17px;overflow:hidden;box-shadow:0 20px 50px #02304766}.mhead{display:flex;justify-content:space-between;align-items:center;padding:18px 21px;border-bottom:1px solid #e9f0f3}.mhead b{color:var(--n);font-size:18px}.close{width:34px;height:34px;border:0;border-radius:9px;background:#f2f7f9;color:var(--mut);font-size:20px}.mbody{padding:18px 21px}.form3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.form2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.full{grid-column:1/-1}.net{background:#eefcf5;border:1px solid #c9eedb;border-radius:10px;padding:12px;display:flex;justify-content:space-between;align-items:center}.net small{display:block;color:#3b8a67;font-weight:800}.net b{color:#178455;font-size:21px}.info{background:#f0f8ff;border:1px solid #d2e5f3;border-radius:9px;color:#38627b;font-size:12px;line-height:1.4;padding:11px;margin-top:14px}.actions{display:flex;justify-content:flex-end;gap:10px;padding:15px 21px 20px}.error{color:#b94444;font-size:12px;font-weight:700;margin-top:8px;display:none}.toast{position:fixed;right:16px;bottom:16px;background:var(--n);color:#fff;padding:12px 14px;border-radius:10px;font-size:12px;font-weight:700;transform:translateY(120px);transition:.25s;z-index:10}.toast.show{transform:translateY(0)}.toast.ok{background:#207a5a}
+@media(max-width:1100px){.cards{grid-template-columns:repeat(3,1fr)}.product-cards{grid-template-columns:repeat(3,1fr)}.pos-layout{grid-template-columns:1fr}.grid{grid-template-columns:1fr}}@media(max-width:800px){.app{grid-template-columns:1fr}.side{position:fixed;width:250px;transform:translateX(-105%);transition:.2s;z-index:20}.side.open{transform:translateX(0)}.menu{display:block}.content{padding:18px}.bar{padding:0 16px}.filter{grid-template-columns:1fr 1fr}.filter .search{grid-column:1/-1}}@media(max-width:560px){.content{padding:13px 9px}.head{display:block}.head .btn{width:100%;margin-top:12px}.cards{grid-template-columns:1fr 1fr;gap:9px}.cards .card:last-child{grid-column:1/-1}.card{padding:12px}.card b{font-size:18px}.form3,.form2{grid-template-columns:1fr}.modalbg{padding:8px}.mbody{padding:15px}.mhead{padding:15px}.actions{padding:13px 15px;display:grid;grid-template-columns:1fr 1fr}.actions .btn{width:100%}.pos-product-list{grid-template-columns:1fr 1fr;max-height:none}.pos-payment{grid-template-columns:1fr}.pos-actions{grid-template-columns:1fr}.cart-table{min-width:470px}.job-actions{min-width:175px}.report-filter{grid-template-columns:1fr 1fr}.report-filter .full-mobile{grid-column:1/-1}.report-grid{grid-template-columns:1fr}.report-row{grid-template-columns:80px 1fr auto;gap:8px}.report-row small{font-size:10px}.quote-items-head{display:grid;grid-template-columns:1fr}.quote-line-table{min-width:560px}.quote-document .quote-meta{grid-template-columns:1fr}.quote-document h3{font-size:21px}input,select,textarea{font-size:16px!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side" id="side">
+  <div class="brand"><div class="logo">▦</div><div><b>PrintShop POS</b><small>Starter System • v1.0</small></div></div>
+  <div class="owner">👤 <b>Admin</b><br><span style="color:#8da8b4">Owner account</span></div>
+  <div class="nav">
+    <button class="active" data-p="dashboard">▦ &nbsp;Dashboard</button>
+    <button data-p="pos">▣ &nbsp;POS Checkout</button>
+    <button data-p="cashio">▤ &nbsp;Cash In / Out</button>
+    <button data-p="expenses">▧ &nbsp;Expenses</button>
+    <button data-p="products">◈ &nbsp;Products</button>
+    <button data-p="inventory">▤ &nbsp;Inventory</button>
+    <button data-p="customers">♙ &nbsp;Customers</button>
+    <button data-p="orders">▱ &nbsp;Job Orders</button>
+    <button data-p="quotations">▭ &nbsp;Quotations</button>
+    <button data-p="reports">◫ &nbsp;Reports</button>
+  </div>
+  <p class="note">Step 1: Dashboard + Cash In/Out.<br>Data saves on this browser/device.</p>
+</aside>
+<main class="main">
+<header class="bar"><div style="display:flex;gap:11px;align-items:center"><button class="menu" id="menu">☰</button><b id="label">Dashboard</b></div><span id="dateNow"></span></header>
+<div class="content">
+<section class="view active" id="dashboard">
+<div class="head"><div><h1>Dashboard</h1><p>Quick view of your float, fees, and cash transactions.</p></div><button class="btn primary add">＋ Add Cash Transaction</button></div>
+<div class="cards">
+<div class="card"><small>Service Fees Today</small><b id="feeToday">₱0.00</b><span>Cash I/O profit</span></div>
+<div class="card"><small>Cash on Hand</small><b id="dCash">₱0.00</b><span>Physical cash float</span></div>
+<div class="card"><small>GCash Float</small><b id="dGcash">₱0.00</b><span>Available wallet balance</span></div>
+<div class="card"><small>Maya Float</small><b id="dMaya">₱0.00</b><span>Available wallet balance</span></div>
+<div class="card"><small>Bank Transfer</small><b id="dBank">₱0.00</b><span>Available bank float</span></div>
+<div class="card"><small>Expenses Today</small><b id="expenseToday">₱0.00</b><span>Business expenses recorded</span></div>
+<div class="card"><small>Sales Today</small><b id="salesToday">₱0.00</b><span>Completed POS sales</span></div>
+<div class="card"><small>Pending Job Orders</small><b id="pendingJobs">0</b><span>Pending or in progress</span></div>
+<div class="card"><small>Customer Records</small><b id="customerCount">0</b><span>Saved client contacts</span></div>
+</div>
+<div class="grid">
+<div class="panel"><div class="panel-head"><b>Recent Cash Transactions</b><button class="btn secondary" id="goCash">View Cash I/O</button></div><div class="panel-body" id="recent"></div></div>
+<div class="panel"><div class="panel-head"><b>Current Float</b><button class="btn secondary" id="manage">Manage</button></div><div class="panel-body">
+<div class="wallet"><span><i class="dot c"></i>Cash</span><b id="wCash">₱0.00</b></div><div class="wallet"><span><i class="dot"></i>GCash</span><b id="wGcash">₱0.00</b></div><div class="wallet"><span><i class="dot m"></i>Maya</span><b id="wMaya">₱0.00</b></div><div class="wallet"><span><i class="dot b"></i>Bank Transfer</span><b id="wBank">₱0.00</b></div>
+<div class="quick"><button class="openIn">↓<br>Cash In<small>Customer gives cash; you send e-wallet funds.</small></button><button class="openOut">↑<br>Cash Out<small>Customer sends e-wallet funds; gets cash.</small></button></div>
+</div></div>
+</div>
+</section>
+<section class="view" id="cashio">
+<div class="head"><div><h1>Cash In / Cash Out</h1><p>Record cash conversion transactions and monitor platform float.</p></div><button class="btn primary add">＋ Add Transaction</button></div>
+<div class="filter"><div class="search"><label>Search</label><input id="search" placeholder="Reference no., client, number..."></div><div><label>Platform</label><select id="fPlatform"><option value="">All platforms</option><option>GCash</option><option>Maya</option><option>Bank Transfer</option></select></div><div><label>Type</label><select id="fType"><option value="">All types</option><option>Cash In</option><option>Cash Out</option></select></div><button class="btn primary" id="filter">Filter</button><button class="btn secondary" id="reset">Reset</button></div>
+<div class="tablebox"><table><thead><tr><th>Ref No.</th><th>Date</th><th>Platform</th><th>Type</th><th>Client</th><th>Client Amount</th><th>Service Fee</th><th>Net Amount</th><th>Status</th><th>Action</th></tr></thead><tbody id="tbody"></tbody></table></div>
+</section>
+<section class="view" id="pos">
+<div class="head"><div><h1>POS Checkout</h1><p>Add products to cart, receive payment, and automatically update stock.</p></div><button class="btn secondary" type="button" id="clearCartBtn">Clear Cart</button></div>
+<div class="pos-layout">
+  <div class="panel pos-panel">
+    <div class="panel-head"><b>Products & Services</b><span id="posProductCount">0 available</span></div>
+    <div class="panel-body">
+      <div class="pos-search"><input id="posSearch" type="search" placeholder="Search product, SKU, or supplier..."></div>
+      <div class="pos-product-list" id="posProductList"></div>
+    </div>
+  </div>
+  <div class="panel pos-panel">
+    <div class="panel-head"><b>Current Sale</b><span id="posCartCount">0 item(s)</span></div>
+    <div class="panel-body">
+      <div id="posCartArea"></div>
+      <div class="sale-summary">
+        <div class="sale-summary-row"><span>Subtotal</span><b id="saleSubtotal">₱0.00</b></div>
+        <div class="sale-summary-row"><span>Discount</span><input class="discount-input" id="saleDiscount" type="number" inputmode="decimal" min="0" step=".01" value="0"></div>
+        <div class="sale-summary-row total"><b>Total</b><b id="saleTotal">₱0.00</b></div>
+      </div>
+      <div class="pos-payment">
+        <div class="field"><label>Sale Date *</label><input id="saleDate" type="date"></div>
+        <div class="field"><label>Payment Method *</label><select id="salePayment"><option>Cash</option><option>GCash</option><option>Maya</option><option>Bank Transfer</option></select></div>
+        <div class="field"><label>Customer Name</label><input id="saleCustomer" placeholder="Optional"></div>
+        <div class="field"><label>Customer Number</label><input id="saleNumber" placeholder="Optional"></div>
+        <div class="field full"><label>Reference Number</label><input id="saleReference" placeholder="Payment ref. / invoice / order no."></div>
+        <div class="field full"><label>Notes</label><textarea id="saleNotes" placeholder="Optional"></textarea></div>
+      </div>
+      <div class="pos-actions"><button class="btn secondary" type="button" id="saveDraftBtn">Save Details</button><button class="btn primary" type="button" id="completeSaleBtn">Complete Sale</button></div>
+      <div class="error" id="saleErr"></div>
+    </div>
+  </div>
+</div>
+<div class="panel sales-history">
+  <div class="panel-head"><b>Recent Sales</b><span>Completed and voided POS transactions</span></div>
+  <div class="tablebox" style="border:0;border-radius:0"><table><thead><tr><th>Sale No.</th><th>Date</th><th>Customer</th><th>Payment</th><th>Items</th><th>Discount</th><th>Total</th><th>Status</th><th>Action</th></tr></thead><tbody id="salesBody"></tbody></table></div>
+</div>
+</section>
+<section class="view" id="expenses">
+<div class="head"><div><h1>Expenses</h1><p>Record materials, delivery, staff, utilities, and other business costs.</p></div><button class="btn primary addExp">＋ Add Expense</button></div>
+<div class="filter">
+  <div class="search"><label>Search</label><input id="expSearch" placeholder="Payee, reference no., notes..."></div>
+  <div><label>Category</label><select id="expCategoryFilter"><option value="">All categories</option><option>Materials</option><option>Delivery</option><option>Staff</option><option>Utilities</option><option>Marketing</option><option>Other</option></select></div>
+  <div><label>Paid From</label><select id="expSourceFilter"><option value="">All sources</option><option>Cash</option><option>GCash</option><option>Maya</option><option>Bank Transfer</option></select></div>
+  <button class="btn primary" id="expFilter">Filter</button><button class="btn secondary" id="expReset">Reset</button>
+</div>
+<div class="tablebox"><table><thead><tr><th>Expense No.</th><th>Date</th><th>Category</th><th>Paid From</th><th>Payee / Supplier</th><th>Amount</th><th>Reference</th><th>Status</th><th>Action</th></tr></thead><tbody id="expenseBody"></tbody></table></div>
+</section>
+<section class="view" id="products">
+<div class="head"><div><h1>Products</h1><p>Create your product and service list with cost, selling price, and stock levels.</p></div><button class="btn primary addProduct">＋ Add Product</button></div>
+<div class="cards product-cards">
+  <div class="card"><small>Total Products</small><b id="prodCount">0</b><span>Active product records</span></div>
+  <div class="card"><small>Total Stock Units</small><b id="prodUnits">0</b><span>Available units on hand</span></div>
+  <div class="card"><small>Inventory Cost Value</small><b id="prodCostValue">₱0.00</b><span>Based on cost price</span></div>
+  <div class="card"><small>Potential Sales Value</small><b id="prodSalesValue">₱0.00</b><span>Based on selling price</span></div>
+  <div class="card"><small>Low Stock Items</small><b id="prodLowStock">0</b><span>Items at or below minimum</span></div>
+</div>
+<div class="filter">
+  <div class="search"><label>Search</label><input id="prodSearch" placeholder="Product name, SKU, supplier..."></div>
+  <div><label>Category</label><select id="prodCategoryFilter"><option value="">All categories</option><option>Product</option><option>Printing Supply</option><option>Event Supply</option><option>Service</option><option>Other</option></select></div>
+  <div><label>Stock Status</label><select id="prodStatusFilter"><option value="">All stock levels</option><option value="low">Low Stock</option><option value="available">Available</option></select></div>
+  <button class="btn primary" id="prodFilter">Filter</button><button class="btn secondary" id="prodReset">Reset</button>
+</div>
+<div class="tablebox"><table><thead><tr><th>Product</th><th>Category</th><th>Cost</th><th>Sell Price</th><th>Current Stock</th><th>Min. Stock</th><th>Supplier</th><th>Action</th></tr></thead><tbody id="productBody"></tbody></table></div>
+</section>
+<section class="view" id="inventory">
+<div class="head"><div><h1>Inventory</h1><p>Use Stock In and Stock Out to keep every item updated.</p></div><button class="btn primary addStock">＋ Stock Movement</button></div>
+<div class="cards product-cards">
+  <div class="card"><small>Stock In Units</small><b id="stockInUnits">0</b><span>All stock in records</span></div>
+  <div class="card"><small>Stock Out Units</small><b id="stockOutUnits">0</b><span>All stock out records</span></div>
+  <div class="card"><small>Available Units</small><b id="invAvailableUnits">0</b><span>Across all products</span></div>
+  <div class="card"><small>Low Stock Alert</small><b id="invLowStock">0</b><span>Need replenishment</span></div>
+</div>
+<div class="filter">
+  <div class="search"><label>Search</label><input id="movSearch" placeholder="Product, reference, notes..."></div>
+  <div><label>Movement Type</label><select id="movTypeFilter"><option value="">All movements</option><option>Stock In</option><option>Stock Out</option></select></div>
+  <div><label>Product</label><select id="movProductFilter"><option value="">All products</option></select></div>
+  <button class="btn primary" id="movFilter">Filter</button><button class="btn secondary" id="movReset">Reset</button>
+</div>
+<div class="tablebox"><table><thead><tr><th>Movement No.</th><th>Date</th><th>Product</th><th>Type</th><th>Quantity</th><th>Stock After</th><th>Reference</th><th>Notes</th><th>Action</th></tr></thead><tbody id="movementBody"></tbody></table></div>
+</section>
+<section class="view" id="customers">
+<div class="head"><div><h1>Customers</h1><p>Save your client contact details, sales history, and job order balances.</p></div><button class="btn primary addCustomer">＋ Add Customer</button></div>
+<div class="cards customer-summary">
+  <div class="card"><small>Total Customers</small><b id="custCount">0</b><span>Saved customer records</span></div>
+  <div class="card"><small>Customers with Jobs</small><b id="custWithJobs">0</b><span>With current job orders</span></div>
+  <div class="card"><small>Outstanding Balances</small><b id="custOutstanding">₱0.00</b><span>Across open job orders</span></div>
+</div>
+<div class="filter">
+  <div class="search"><label>Search</label><input id="custSearch" placeholder="Customer name, phone, email, address..."></div>
+  <div><label>Job Order</label><select id="custJobFilter"><option value="">All customers</option><option value="withJobs">With job orders</option><option value="withBalance">With balance</option></select></div>
+  <div><label>Sort</label><select id="custSort"><option value="recent">Recently added</option><option value="name">Name A-Z</option><option value="balance">Highest balance</option></select></div>
+  <button class="btn primary" id="custFilter">Filter</button><button class="btn secondary" id="custReset">Reset</button>
+</div>
+<div class="tablebox"><table><thead><tr><th>Customer</th><th>Contact</th><th>POS Sales</th><th>Job Orders</th><th>Outstanding</th><th>Action</th></tr></thead><tbody id="customerBody"></tbody></table></div>
+</section>
+
+<section class="view" id="orders">
+<div class="head"><div><h1>Job Orders</h1><p>Track custom orders, deposits, due dates, balances, and job status.</p></div><button class="btn primary addJob">＋ Add Job Order</button></div>
+<div class="cards customer-summary">
+  <div class="card"><small>Open Job Orders</small><b id="jobOpenCount">0</b><span>Pending, in progress, or ready</span></div>
+  <div class="card"><small>Total Job Balance</small><b id="jobBalanceTotal">₱0.00</b><span>Still to be collected</span></div>
+  <div class="card"><small>Due Within 7 Days</small><b id="jobDueSoon">0</b><span>Check upcoming deadlines</span></div>
+  <div class="card"><small>Completed Jobs</small><b id="jobCompletedCount">0</b><span>Finished order records</span></div>
+</div>
+<div class="filter">
+  <div class="search"><label>Search</label><input id="jobSearch" placeholder="Job no., customer, service, reference..."></div>
+  <div><label>Status</label><select id="jobStatusFilter"><option value="">All statuses</option><option>Pending</option><option>In Progress</option><option>Ready</option><option>Completed</option><option>Cancelled</option></select></div>
+  <div><label>Due Date</label><select id="jobDueFilter"><option value="">All dates</option><option value="soon">Within 7 days</option><option value="overdue">Overdue</option></select></div>
+  <button class="btn primary" id="jobFilter">Filter</button><button class="btn secondary" id="jobReset">Reset</button>
+</div>
+<div class="tablebox"><table><thead><tr><th>Job No.</th><th>Due Date</th><th>Customer</th><th>Service / Order</th><th>Total</th><th>Paid</th><th>Balance</th><th>Status</th><th>Action</th></tr></thead><tbody id="jobBody"></tbody></table></div>
+</section>
+<section class="view" id="quotations">
+<div class="head"><div><h1>Quotations</h1><p>Create formal quotes, follow up approvals, and convert approved quotes into job orders.</p></div><button class="btn primary addQuote">＋ Create Quotation</button></div>
+<div class="cards customer-summary">
+  <div class="card"><small>Total Quotations</small><b id="quoteCount">0</b><span>All saved quotation records</span></div>
+  <div class="card"><small>For Approval</small><b id="quoteForApproval">0</b><span>Draft or sent quotations</span></div>
+  <div class="card"><small>Approved Value</small><b id="quoteApprovedValue">₱0.00</b><span>Waiting to become job orders</span></div>
+  <div class="card"><small>Converted Quotes</small><b id="quoteConvertedCount">0</b><span>Already made into job orders</span></div>
+</div>
+<div class="filter">
+  <div class="search"><label>Search</label><input id="quoteSearch" placeholder="Quote no., customer, project, service..."></div>
+  <div><label>Status</label><select id="quoteStatusFilter"><option value="">All statuses</option><option>Draft</option><option>Sent</option><option>Approved</option><option>Converted</option><option>Expired</option></select></div>
+  <div><label>Validity</label><select id="quoteValidityFilter"><option value="">All quotations</option><option value="active">Still valid</option><option value="expired">Expired</option></select></div>
+  <button class="btn primary" id="quoteFilter">Filter</button><button class="btn secondary" id="quoteReset">Reset</button>
+</div>
+<div class="tablebox"><table><thead><tr><th>Quote No.</th><th>Date / Valid Until</th><th>Customer</th><th>Project / Service</th><th>Total</th><th>Status</th><th>Action</th></tr></thead><tbody id="quoteBody"></tbody></table></div>
+</section>
+<section class="view" id="reports">
+<div class="head"><div><h1>Reports</h1><p>See your sales, job collections, expenses, service fees, and net cash movement.</p></div><button class="btn secondary report-export" id="exportReportBtn">↓ Export CSV</button></div>
+<div class="panel">
+  <div class="panel-body">
+    <div class="report-filter">
+      <div><label class="field-label">From Date</label><input id="reportFrom" type="date"></div>
+      <div><label class="field-label">To Date</label><input id="reportTo" type="date"></div>
+      <button class="btn primary" id="applyReportBtn">Apply Report</button>
+      <button class="btn secondary" id="resetReportBtn">This Month</button>
+    </div>
+    <p class="report-note">Period: <span class="report-period" id="reportPeriod">—</span>. “Net Cash Movement” is collections plus service fees, less recorded expenses. It is not final profit because product cost and operating costs may vary.</p>
+  </div>
+</div>
+
+<div class="cards product-cards" style="margin-top:16px">
+  <div class="card"><small>POS Sales</small><b id="repSales">₱0.00</b><span id="repSalesCount">0 completed sale(s)</span></div>
+  <div class="card"><small>Job Payments</small><b id="repJobPayments">₱0.00</b><span id="repJobPaymentsCount">0 payment(s) collected</span></div>
+  <div class="card"><small>Cash I/O Fees</small><b id="repFees">₱0.00</b><span id="repFeesCount">0 fee transaction(s)</span></div>
+  <div class="card"><small>Expenses</small><b id="repExpenses">₱0.00</b><span id="repExpensesCount">0 recorded expense(s)</span></div>
+  <div class="card"><small>Net Cash Movement</small><b id="repNet">₱0.00</b><span>Collections less expenses</span></div>
+</div>
+
+<div class="report-grid">
+  <section class="panel">
+    <div class="panel-head"><b>Daily Sales vs. Expenses</b><span>Based on selected period</span></div>
+    <div class="panel-body">
+      <div class="report-legend"><span><i></i>Sales + Job Payments + Fees</span><span><i class="orange"></i>Expenses</span></div>
+      <div class="report-list" id="dailyReportChart"></div>
+    </div>
+  </section>
+  <section class="panel">
+    <div class="panel-head"><b>Payment Collection Mix</b><span>POS and job payments</span></div>
+    <div class="panel-body"><div class="report-list" id="paymentMixChart"></div></div>
+  </section>
+</div>
+
+<div class="report-grid">
+  <section class="panel">
+    <div class="panel-head"><b>Top Sold Products / Services</b><span>Completed POS sales</span></div>
+    <div class="panel-body"><div class="report-list" id="topItemsChart"></div></div>
+  </section>
+  <section class="panel">
+    <div class="panel-head"><b>Expense Breakdown</b><span>By expense category</span></div>
+    <div class="panel-body"><div class="report-list" id="expenseBreakdownChart"></div></div>
+  </section>
+</div>
+
+<section class="panel" style="margin-top:17px">
+  <div class="panel-head"><b>Report Transaction Summary</b><span>All completed records in selected period</span></div>
+  <div class="panel-body">
+    <div class="report-table-note">Use this summary to check the data included in the report. Void or cancelled records are excluded.</div>
+    <div class="tablebox"><table><thead><tr><th>Date</th><th>Type</th><th>Details</th><th>Payment / Source</th><th>Amount</th></tr></thead><tbody id="reportSummaryBody"></tbody></table></div>
+  </div>
+</section>
+</section>
+</div></main></div>
+
+<div class="modalbg" id="txModal"><form class="modal" id="txForm"><div class="mhead"><b>Add Cash I/O Transaction</b><button class="close" type="button" data-close="txModal">×</button></div>
+<div class="mbody">
+<div class="form3">
+<div class="field"><label>Transaction Date *</label><input id="date" type="date" required></div>
+<div class="field"><label>Platform *</label><select id="platform"><option>GCash</option><option>Maya</option><option>Bank Transfer</option></select></div>
+<div class="field"><label>Transaction Type *</label><select id="type"><option>Cash In</option><option>Cash Out</option></select></div>
+</div>
+<div class="form2">
+<div class="field"><label>Client Amount *</label><input id="amount" type="number" inputmode="decimal" min="0" step=".01" required placeholder="0.00"></div>
+<div class="field"><label>Service Fee</label><input id="fee" type="number" inputmode="decimal" min="0" step=".01" value="0"></div>
+<div class="net"><span><small>Net Amount</small><small id="netLabel">Client amount less service fee</small></span><b id="net">₱0.00</b></div>
+<div class="field"><label>Client Name</label><input id="client" placeholder="Optional"></div>
+<div class="field"><label>Client Number</label><input id="number" placeholder="GCash/Maya number or account"></div>
+<div class="field"><label>Reference Number</label><input id="reference" placeholder="Transaction ID, ref. no."></div>
+<div class="field full"><label>Notes</label><textarea id="notes" placeholder="Optional"></textarea></div>
+</div>
+<div class="info" id="info">Customer gives you cash. You send the net amount from your selected platform to the customer.</div><div class="error" id="err"></div>
+</div>
+<div class="actions"><button class="btn secondary" type="button" data-close="txModal">Cancel</button><button class="btn primary" type="submit">Record Transaction</button></div></form></div>
+
+<div class="modalbg" id="floatModal"><form class="modal" id="floatForm" style="max-width:620px"><div class="mhead"><b>Manage Current Float</b><button class="close" type="button" data-close="floatModal">×</button></div><div class="mbody"><p style="font-size:12px;color:var(--mut);line-height:1.45;margin:0 0 14px">Set opening balance or correct your current float. This does not add a Cash I/O transaction.</p><div class="form2"><div class="field"><label>Cash on Hand</label><input id="openCash" type="number" inputmode="decimal" step=".01"></div><div class="field"><label>GCash Float</label><input id="openGcash" type="number" inputmode="decimal" step=".01"></div><div class="field"><label>Maya Float</label><input id="openMaya" type="number" inputmode="decimal" step=".01"></div><div class="field"><label>Bank Transfer Float</label><input id="openBank" type="number" inputmode="decimal" step=".01"></div></div></div><div class="actions"><button class="btn secondary" type="button" data-close="floatModal">Cancel</button><button class="btn primary" type="submit">Save Float</button></div></form></div>
+<div class="modalbg" id="expenseModal"><form class="modal" id="expenseForm"><div class="mhead"><b>Add Expense</b><button class="close" type="button" data-close="expenseModal">×</button></div>
+<div class="mbody">
+  <div class="form3">
+    <div class="field"><label>Expense Date *</label><input id="expDate" type="date" required></div>
+    <div class="field"><label>Category *</label><select id="expCategory"><option>Materials</option><option>Delivery</option><option>Staff</option><option>Utilities</option><option>Marketing</option><option>Other</option></select></div>
+    <div class="field"><label>Paid From *</label><select id="expSource"><option>Cash</option><option>GCash</option><option>Maya</option><option>Bank Transfer</option></select></div>
+  </div>
+  <div class="form2">
+    <div class="field"><label>Amount *</label><input id="expAmount" type="number" inputmode="decimal" min="0" step=".01" required placeholder="0.00"></div>
+    <div class="field"><label>Payee / Supplier</label><input id="expPayee" placeholder="Optional"></div>
+    <div class="field"><label>Reference Number</label><input id="expReference" placeholder="Receipt no., GCash ref., etc."></div>
+    <div class="field full"><label>Notes</label><textarea id="expNotes" placeholder="What was this expense for?"></textarea></div>
+  </div>
+  <div class="info">The selected payment source will be reduced automatically after saving this expense.</div>
+  <div class="error" id="expErr"></div>
+</div>
+<div class="actions"><button class="btn secondary" type="button" data-close="expenseModal">Cancel</button><button class="btn primary" type="submit">Save Expense</button></div></form></div>
+<div class="modalbg" id="productModal"><form class="modal" id="productForm"><div class="mhead"><b id="productModalTitle">Add Product</b><button class="close" type="button" data-close="productModal">×</button></div>
+<div class="mbody">
+  <div class="form3">
+    <div class="field"><label>Product Name *</label><input id="prodName" required placeholder="Example: 4R Photo Print"></div>
+    <div class="field"><label>Category *</label><select id="prodCategory"><option>Product</option><option>Printing Supply</option><option>Event Supply</option><option>Service</option><option>Other</option></select></div>
+    <div class="field"><label>SKU / Code</label><input id="prodSku" placeholder="Optional"></div>
+  </div>
+  <div class="form3" style="margin-top:12px">
+    <div class="field"><label>Cost Price</label><input id="prodCost" type="number" inputmode="decimal" min="0" step=".01" value="0"></div>
+    <div class="field"><label>Selling Price</label><input id="prodSell" type="number" inputmode="decimal" min="0" step=".01" value="0"></div>
+    <div class="field"><label>Opening Stock</label><input id="prodStock" type="number" inputmode="numeric" min="0" step="1" value="0"></div>
+  </div>
+  <div class="form2">
+    <div class="field"><label>Minimum Stock Alert</label><input id="prodMinStock" type="number" inputmode="numeric" min="0" step="1" value="0"></div>
+    <div class="field"><label>Supplier</label><input id="prodSupplier" placeholder="Optional"></div>
+    <div class="field full"><label>Notes</label><textarea id="prodNotes" placeholder="Optional product details"></textarea></div>
+  </div>
+  <div class="info">For services, you can set stock to 0 and just use the pricing fields.</div><div class="error" id="prodErr"></div>
+</div>
+<div class="actions"><button class="btn secondary" type="button" data-close="productModal">Cancel</button><button class="btn primary" type="submit">Save Product</button></div></form></div>
+
+<div class="modalbg" id="stockModal"><form class="modal" id="stockForm" style="max-width:650px"><div class="mhead"><b>Stock Movement</b><button class="close" type="button" data-close="stockModal">×</button></div>
+<div class="mbody">
+  <div class="form3">
+    <div class="field"><label>Movement Date *</label><input id="movDate" type="date" required></div>
+    <div class="field"><label>Product *</label><select id="movProduct" required></select></div>
+    <div class="field"><label>Type *</label><select id="movType"><option>Stock In</option><option>Stock Out</option></select></div>
+  </div>
+  <div class="form2">
+    <div class="field"><label>Quantity *</label><input id="movQty" type="number" inputmode="numeric" min="1" step="1" required placeholder="0"></div>
+    <div class="field"><label>Reference Number</label><input id="movReference" placeholder="Supplier invoice, job order, etc."></div>
+    <div class="field full"><label>Notes</label><textarea id="movNotes" placeholder="Optional"></textarea></div>
+  </div>
+  <div class="info" id="stockInfo">Stock In adds units to the selected product.</div><div class="error" id="movErr"></div>
+</div>
+<div class="actions"><button class="btn secondary" type="button" data-close="stockModal">Cancel</button><button class="btn primary" type="submit">Save Movement</button></div></form></div>
+
+<div class="modalbg" id="customerModal"><form class="modal" id="customerForm" style="max-width:660px"><div class="mhead"><b id="customerModalTitle">Add Customer</b><button class="close" type="button" data-close="customerModal">×</button></div>
+<div class="mbody">
+  <div class="form2">
+    <div class="field"><label>Customer Name *</label><input id="custName" required placeholder="Full name or business name"></div>
+    <div class="field"><label>Mobile / Contact Number</label><input id="custNumber" placeholder="Optional"></div>
+    <div class="field"><label>Email</label><input id="custEmail" type="email" placeholder="Optional"></div>
+    <div class="field"><label>Address / Location</label><input id="custAddress" placeholder="Optional"></div>
+    <div class="field full"><label>Notes</label><textarea id="custNotes" placeholder="Optional customer notes"></textarea></div>
+  </div>
+  <div class="error" id="custErr"></div>
+</div>
+<div class="actions"><button class="btn secondary" type="button" data-close="customerModal">Cancel</button><button class="btn primary" type="submit">Save Customer</button></div></form></div>
+
+<div class="modalbg" id="jobModal"><form class="modal" id="jobForm"><div class="mhead"><b id="jobModalTitle">Add Job Order</b><button class="close" type="button" data-close="jobModal">×</button></div>
+<div class="mbody">
+  <div class="form3">
+    <div class="field"><label>Job Order Date *</label><input id="jobDate" type="date" required></div>
+    <div class="field"><label>Due / Event Date</label><input id="jobDueDate" type="date"></div>
+    <div class="field"><label>Status *</label><select id="jobStatus"><option>Pending</option><option>In Progress</option><option>Ready</option><option>Completed</option></select></div>
+  </div>
+  <div class="form2">
+    <div class="field"><label>Saved Customer</label><select id="jobCustomerSelect"><option value="">New / Walk-in Customer</option></select></div>
+    <div class="field"><label>Customer Name *</label><input id="jobCustomerName" required placeholder="Customer name"></div>
+    <div class="field"><label>Customer Number</label><input id="jobCustomerNumber" placeholder="Optional"></div>
+    <div class="field"><label>Service / Order *</label><input id="jobTitle" required placeholder="Example: 4R Photobooth / Tarpaulin / Souvenir"></div>
+  </div>
+  <div class="form3">
+    <div class="field"><label>Category</label><select id="jobCategory"><option>Printing</option><option>Photobooth</option><option>Event</option><option>Souvenir</option><option>Design Service</option><option>Other</option></select></div>
+    <div class="field"><label>Total Amount *</label><input id="jobTotal" type="number" inputmode="decimal" min="0" step=".01" required value="0"></div>
+    <div class="field"><label>Initial Payment</label><input id="jobDeposit" type="number" inputmode="decimal" min="0" step=".01" value="0"></div>
+  </div>
+  <div class="form2">
+    <div class="field"><label>Payment Method</label><select id="jobPayment"><option>Cash</option><option>GCash</option><option>Maya</option><option>Bank Transfer</option></select></div>
+    <div class="field"><label>Reference Number</label><input id="jobReference" placeholder="Deposit / payment reference"></div>
+    <div class="field full"><label>Notes</label><textarea id="jobNotes" placeholder="Job specifications, event details, special instructions"></textarea></div>
+  </div>
+  <div class="info">Initial payment is added to the selected wallet balance. Do not record the same deposit again in POS or Cash I/O.</div>
+  <div class="error" id="jobErr"></div>
+</div>
+<div class="actions"><button class="btn secondary" type="button" data-close="jobModal">Cancel</button><button class="btn primary" type="submit">Save Job Order</button></div></form></div>
+
+<div class="modalbg" id="jobPaymentModal"><form class="modal" id="jobPaymentForm" style="max-width:620px"><div class="mhead"><b>Add Job Payment</b><button class="close" type="button" data-close="jobPaymentModal">×</button></div>
+<div class="mbody">
+  <div class="form2">
+    <div class="field"><label>Payment Date *</label><input id="jobPayDate" type="date" required></div>
+    <div class="field"><label>Payment Method *</label><select id="jobPayMethod"><option>Cash</option><option>GCash</option><option>Maya</option><option>Bank Transfer</option></select></div>
+    <div class="field"><label>Amount *</label><input id="jobPayAmount" type="number" inputmode="decimal" min="0" step=".01" required placeholder="0.00"></div>
+    <div class="field"><label>Reference Number</label><input id="jobPayReference" placeholder="Optional"></div>
+    <div class="field full"><label>Notes</label><textarea id="jobPayNotes" placeholder="Optional"></textarea></div>
+  </div>
+  <div class="info" id="jobPaymentInfo">Payment will add to the selected wallet and reduce the job balance.</div><div class="error" id="jobPayErr"></div>
+</div>
+<div class="actions"><button class="btn secondary" type="button" data-close="jobPaymentModal">Cancel</button><button class="btn primary" type="submit">Save Payment</button></div></form></div>
+
+<div class="modalbg" id="jobUpdateModal"><form class="modal" id="jobUpdateForm" style="max-width:620px"><div class="mhead"><b>Update Job Order</b><button class="close" type="button" data-close="jobUpdateModal">×</button></div>
+<div class="mbody">
+  <div class="form2">
+    <div class="field"><label>Status</label><select id="jobUpdateStatus"><option>Pending</option><option>In Progress</option><option>Ready</option><option>Completed</option></select></div>
+    <div class="field"><label>Due / Event Date</label><input id="jobUpdateDue" type="date"></div>
+    <div class="field"><label>Job Total</label><input id="jobUpdateTotal" type="number" inputmode="decimal" min="0" step=".01"></div>
+    <div class="field full"><label>Notes</label><textarea id="jobUpdateNotes" placeholder="Optional update"></textarea></div>
+  </div>
+  <div class="error" id="jobUpdateErr"></div>
+</div>
+<div class="actions"><button class="btn secondary" type="button" data-close="jobUpdateModal">Cancel</button><button class="btn primary" type="submit">Save Update</button></div></form></div>
+
+<div class="modalbg" id="quoteModal"><form class="modal" id="quoteForm"><div class="mhead"><b id="quoteModalTitle">Create Quotation</b><button class="close" type="button" data-close="quoteModal">×</button></div>
+<div class="mbody">
+  <div class="form3">
+    <div class="field"><label>Quotation Date *</label><input id="quoteDate" type="date" required></div>
+    <div class="field"><label>Valid Until</label><input id="quoteValidUntil" type="date"></div>
+    <div class="field"><label>Status</label><select id="quoteStatus"><option>Draft</option><option>Sent</option><option>Approved</option></select></div>
+  </div>
+  <div class="form2">
+    <div class="field"><label>Saved Customer</label><select id="quoteCustomerSelect"><option value="">New / Walk-in Customer</option></select></div>
+    <div class="field"><label>Customer Name *</label><input id="quoteCustomerName" required placeholder="Customer name or business"></div>
+    <div class="field"><label>Customer Number</label><input id="quoteCustomerNumber" placeholder="Optional"></div>
+    <div class="field"><label>Project / Service *</label><input id="quoteTitle" required placeholder="Example: Photobooth package / Tarpaulin / Invitations"></div>
+  </div>
+  <div class="quote-items-box">
+    <div class="quote-items-head">
+      <div class="field"><label>Add saved product / service</label><select id="quoteProductSelect"><option value="">Select product / service</option></select></div>
+      <button class="btn secondary quote-small-btn" type="button" id="addQuoteProductBtn">Add Product</button>
+      <div class="field"><label>Custom item name</label><input id="quoteCustomName" placeholder="Example: Layout fee"></div>
+      <div class="field"><label>Qty</label><input id="quoteCustomQty" type="number" inputmode="numeric" min="1" step="1" value="1"></div>
+      <div class="field"><label>Unit price</label><input id="quoteCustomPrice" type="number" inputmode="decimal" min="0" step=".01" value="0"></div>
+      <button class="btn secondary quote-small-btn" type="button" id="addQuoteCustomBtn">Add Custom</button>
+    </div>
+    <div style="overflow:auto"><table class="quote-line-table"><thead><tr><th>Item / Service</th><th>Qty</th><th>Unit Price</th><th>Amount</th><th></th></tr></thead><tbody id="quoteItemsBody"></tbody></table></div>
+    <div class="quote-total-panel">
+      <div class="quote-total-row"><span>Subtotal</span><b id="quoteSubtotal">₱0.00</b></div>
+      <div class="quote-total-row"><span>Discount</span><input id="quoteDiscount" class="quote-discount" type="number" inputmode="decimal" min="0" step=".01" value="0"></div>
+      <div class="quote-total-row total"><b>Total Quotation</b><b id="quoteTotal">₱0.00</b></div>
+    </div>
+  </div>
+  <div class="form2">
+    <div class="field"><label>Suggested Event / Due Date</label><input id="quoteEventDate" type="date"></div>
+    <div class="field"><label>Reference / Client Request</label><input id="quoteReference" placeholder="Optional"></div>
+    <div class="field full"><label>Notes / Terms</label><textarea id="quoteNotes" placeholder="Example: 50% deposit required to confirm. Price valid until stated date."></textarea></div>
+  </div>
+  <div class="info">Quotation does not change wallet balances, sales, stock, or job order records until you convert an approved quote into a job order.</div>
+  <div class="error" id="quoteErr"></div>
+</div>
+<div class="actions"><button class="btn secondary" type="button" data-close="quoteModal">Cancel</button><button class="btn primary" type="submit">Save Quotation</button></div></form></div>
+
+<div class="modalbg" id="quotePreviewModal"><div class="modal quote-preview"><div class="mhead"><b>Quotation Preview</b><button class="close" type="button" data-close="quotePreviewModal">×</button></div><div class="mbody"><div class="quote-document" id="quotePreviewContent"></div></div><div class="actions"><button class="btn secondary" type="button" data-close="quotePreviewModal">Close</button><button class="btn primary" type="button" id="printQuoteBtn">Print / Save PDF</button></div></div></div>
+
+<div class="toast" id="toast"></div>
+<script>
+const KEY='printshop_pos_step1_v1';
+let state=(()=>{try{let x=JSON.parse(localStorage.getItem(KEY));if(x)return x}catch(e){}return{b:{cash:0,gcash:0,maya:0,bank:0},t:[]}})();
+state.b||={cash:0,gcash:0,maya:0,bank:0};state.t||=[];state.e||=[];state.p||=[];state.m||=[];state.s||=[];state.c||=[];state.j||=[];state.q||=[];let cart=[];let quoteCart=[];
+const $=id=>document.getElementById(id), money=n=>new Intl.NumberFormat('en-PH',{style:'currency',currency:'PHP'}).format(+n||0);
+const iso=()=>{let d=new Date(),z=d.getTimezoneOffset();return new Date(d-z*60000).toISOString().slice(0,10)};
+const disp=s=>s?(a=>a[1]+'/'+a[2]+'/'+a[0])(s.split('-')):'—';
+const save=()=>localStorage.setItem(KEY,JSON.stringify(state));
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
+function toast(t,ok=1){let e=$('toast');e.textContent=t;e.className='toast show'+(ok?' ok':'');clearTimeout(window.tt);window.tt=setTimeout(()=>e.className='toast',2500)}
+function fees(){return state.t.filter(x=>x.status==='Completed'&&x.date===iso()).reduce((a,x)=>a+(+x.fee||0),0)}
+function expToday(){return state.e.filter(x=>x.status==='Completed'&&x.date===iso()).reduce((a,x)=>a+(+x.amount||0),0)}
+function salesToday(){return state.s.filter(x=>x.status==='Completed'&&x.date===iso()).reduce((a,x)=>a+(+x.total||0),0)}
+function renderDash(){ $('feeToday').textContent=money(fees());$('expenseToday').textContent=money(expToday());$('salesToday').textContent=money(salesToday());$('pendingJobs').textContent=state.j.filter(j=>['Pending','In Progress','Ready'].includes(j.status)).length;$('customerCount').textContent=state.c.length;[['Cash','cash'],['Gcash','gcash'],['Maya','maya'],['Bank','bank']].forEach(([n,k])=>{let a=k==='cash'?'dCash':k==='gcash'?'dGcash':k==='maya'?'dMaya':'dBank',b=k==='cash'?'wCash':k==='gcash'?'wGcash':k==='maya'?'wMaya':'wBank';$(a).textContent=$(b).textContent=money(state.b[k])});let r=state.t.filter(x=>x.status==='Completed').slice(0,5);$('recent').innerHTML=r.length?`<div class="tablebox"><table style="min-width:550px"><thead><tr><th>Date</th><th>Platform</th><th>Type</th><th>Net Amount</th><th>Fee</th></tr></thead><tbody>${r.map(x=>`<tr><td>${disp(x.date)}</td><td>${esc(x.platform)}</td><td><span class="tag ${x.type==='Cash In'?'in':'out'}">${x.type}</span></td><td class="money">${money(x.net)}</td><td>${money(x.fee)}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">💳<br><br><b>No Cash I/O transactions yet</b><br><small>Tap Add Cash Transaction to record your first entry.</small></div>'}
+function filtered(){let q=$('search').value.toLowerCase(),p=$('fPlatform').value,t=$('fType').value;return state.t.filter(x=>(!q||[x.id,x.reference,x.client,x.number,x.notes].join(' ').toLowerCase().includes(q))&&(!p||x.platform===p)&&(!t||x.type===t))}
+function renderTable(){let a=filtered();$('tbody').innerHTML=a.length?a.map(x=>`<tr><td class="money">${esc(x.id)}</td><td>${disp(x.date)}</td><td>${esc(x.platform)}</td><td><span class="tag ${x.type==='Cash In'?'in':'out'}">${x.type}</span></td><td><b>${esc(x.client||'Walk-in')}</b>${x.number?'<br><small>'+esc(x.number)+'</small>':''}</td><td class="money">${money(x.amount)}</td><td>${money(x.fee)}</td><td class="money">${money(x.net)}</td><td><span class="tag ${x.status==='Completed'?'in':'void'}">${x.status}</span></td><td>${x.status==='Completed'?`<button class="btn secondary" style="padding:6px 8px;color:#b54747" onclick="voidTx('${x.id}')">Void</button>`:'—'}</td></tr>`).join(''):'<tr><td colspan="10" class="empty">No transactions found.</td></tr>'}
+function filteredExp(){let q=$('expSearch').value.toLowerCase(),c=$('expCategoryFilter').value,s=$('expSourceFilter').value;return state.e.filter(x=>(!q||[x.id,x.payee,x.reference,x.notes].join(' ').toLowerCase().includes(q))&&(!c||x.category===c)&&(!s||x.source===s))}
+function renderExp(){let a=filteredExp();$('expenseBody').innerHTML=a.length?a.map(x=>`<tr><td class="money">${esc(x.id)}</td><td>${disp(x.date)}</td><td><span class="tag out">${esc(x.category)}</span></td><td>${esc(x.source)}</td><td>${esc(x.payee||'—')}</td><td class="money">${money(x.amount)}</td><td>${esc(x.reference||'—')}</td><td><span class="tag ${x.status==='Completed'?'in':'void'}">${x.status}</span></td><td>${x.status==='Completed'?`<button class="btn secondary" style="padding:6px 8px;color:#b54747" onclick="voidExp('${x.id}')">Void</button>`:'—'}</td></tr>`).join(''):'<tr><td colspan="9" class="empty">No expenses found.</td></tr>'}
+function voidExp(id){let x=state.e.find(z=>z.id===id);if(!x||!confirm('Void this expense and return the amount to its payment source?'))return;let k=x.source==='Cash'?'cash':x.source==='GCash'?'gcash':x.source==='Maya'?'maya':'bank';state.b[k]=+(state.b[k]+(+x.amount||0)).toFixed(2);x.status='Voided';save();render();toast('Expense voided and balance returned.')}
+window.voidExp=voidExp;
+function productStatus(p){if((+p.stock||0)<=0)return'none';if((+p.stock||0)<= (+p.minStock||0))return'low';return'available'}
+function statusLabel(s){return s==='none'?'Out of Stock':s==='low'?'Low Stock':'Available'}
+function productOptions(){let select=$('movProduct'),filter=$('movProductFilter'),current=select.value,filterCurrent=filter.value;let opts=state.p.map(p=>`<option value="${p.id}">${esc(p.name)}${p.sku?' ('+esc(p.sku)+')':''}</option>`).join('');select.innerHTML='<option value="">Select product</option>'+opts;filter.innerHTML='<option value="">All products</option>'+opts;if(current)select.value=current;if(filterCurrent)filter.value=filterCurrent}
+function filteredProducts(){let q=$('prodSearch').value.toLowerCase(),c=$('prodCategoryFilter').value,s=$('prodStatusFilter').value;return state.p.filter(p=>(!q||[p.name,p.sku,p.supplier,p.notes].join(' ').toLowerCase().includes(q))&&(!c||p.category===c)&&(!s||productStatus(p)===s))}
+function renderProducts(){let a=filteredProducts(),units=state.p.reduce((n,p)=>n+(+p.stock||0),0),cost=state.p.reduce((n,p)=>n+(+p.stock||0)*(+p.cost||0),0),sales=state.p.reduce((n,p)=>n+(+p.stock||0)*(+p.sell||0),0),low=state.p.filter(p=>productStatus(p)!=='available').length;$('prodCount').textContent=state.p.length;$('prodUnits').textContent=units;$('prodCostValue').textContent=money(cost);$('prodSalesValue').textContent=money(sales);$('prodLowStock').textContent=low;$('invAvailableUnits').textContent=units;$('invLowStock').textContent=low;productOptions();$('productBody').innerHTML=a.length?a.map(p=>{let s=productStatus(p);return`<tr><td><span class="product-title">${esc(p.name)}</span>${p.sku?`<span class="subline">SKU: ${esc(p.sku)}</span>`:''}</td><td>${esc(p.category)}</td><td>${money(p.cost)}</td><td class="money">${money(p.sell)}</td><td><span class="stock-badge stock-${s}">${p.stock} • ${statusLabel(s)}</span></td><td>${p.minStock}</td><td>${esc(p.supplier||'—')}</td><td><div class="mini-actions"><button class="btn secondary" onclick="openStockModal('${p.id}')">Stock</button><button class="btn secondary" onclick="editProduct('${p.id}')">Edit</button></div></td></tr>`}).join(''):'<tr><td colspan="8" class="empty">No products yet. Tap Add Product to start your list.</td></tr>'}
+function filteredMov(){let q=$('movSearch').value.toLowerCase(),t=$('movTypeFilter').value,p=$('movProductFilter').value;return state.m.filter(m=>(!q||[m.productName,m.reference,m.notes,m.id].join(' ').toLowerCase().includes(q))&&(!t||m.type===t)&&(!p||m.productId===p))}
+function renderMovements(){let a=filteredMov(),ins=state.m.filter(m=>m.type==='Stock In'&&m.status==='Completed').reduce((n,m)=>n+(+m.qty||0),0),outs=state.m.filter(m=>m.type==='Stock Out'&&m.status==='Completed').reduce((n,m)=>n+(+m.qty||0),0);$('stockInUnits').textContent=ins;$('stockOutUnits').textContent=outs;$('movementBody').innerHTML=a.length?a.map(m=>`<tr><td class="money">${esc(m.id)}</td><td>${disp(m.date)}</td><td><b>${esc(m.productName)}</b></td><td><span class="tag ${m.type==='Stock In'?'in':'out'}">${m.type}</span></td><td class="money">${m.qty}</td><td>${m.stockAfter}</td><td>${esc(m.reference||'—')}</td><td>${esc(m.notes||'—')}</td><td>${m.status==='Completed'?`<button class="btn secondary" style="padding:6px 8px;color:#b54747" onclick="voidMovement('${m.id}')">Void</button>`:'—'}</td></tr>`).join(''):'<tr><td colspan="9" class="empty">No stock movements yet. Add products first, then record Stock In or Stock Out.</td></tr>'}
+function openProductModal(id=''){let p=state.p.find(x=>x.id===id);$('productForm').reset();$('prodErr').style.display='none';$('productModalTitle').textContent=p?'Edit Product':'Add Product';$('productForm').dataset.editId=id||'';if(p){$('prodName').value=p.name;$('prodCategory').value=p.category;$('prodSku').value=p.sku||'';$('prodCost').value=p.cost;$('prodSell').value=p.sell;$('prodStock').value=p.stock;$('prodMinStock').value=p.minStock;$('prodSupplier').value=p.supplier||'';$('prodNotes').value=p.notes||''}show('productModal');setTimeout(()=>$('prodName').focus(),100)}
+function openStockModal(id=''){if(!state.p.length){toast('Add a product first.',0);return}$('stockForm').reset();$('movDate').value=iso();productOptions();$('movProduct').value=id||'';$('movType').value='Stock In';$('movErr').style.display='none';$('stockInfo').textContent='Stock In adds units to the selected product.';show('stockModal');setTimeout(()=>$('movQty').focus(),100)}
+function editProduct(id){openProductModal(id)}window.editProduct=editProduct;window.openStockModal=openStockModal;
+function voidMovement(id){let m=state.m.find(x=>x.id===id);if(!m||!confirm('Void this stock movement? Product stock will be reversed.'))return;let p=state.p.find(x=>x.id===m.productId);if(p){p.stock=m.type==='Stock In'?(+p.stock-(+m.qty)):(+p.stock+(+m.qty));p.stock=Math.max(0,p.stock)}m.status='Voided';save();render();toast('Stock movement voided and product stock reversed.')}
+window.voidMovement=voidMovement;
+function stockControlled(p){return p.category!=='Service'}
+function cartSubtotal(){return cart.reduce((sum,item)=>sum+(+item.price||0)*(+item.qty||0),0)}
+function cartDiscount(){return Math.max(0,Math.min(+( $('saleDiscount')?.value || 0),cartSubtotal()))}
+function cartTotal(){return Math.max(0,cartSubtotal()-cartDiscount())}
+function renderPOSProducts(){
+  let q=($('posSearch').value||'').toLowerCase();
+  let items=state.p.filter(p=>!q||[p.name,p.sku,p.supplier].join(' ').toLowerCase().includes(q));
+  $('posProductCount').textContent=items.length+' available';
+  $('posProductList').innerHTML=items.length?items.map(p=>{
+    let controlled=stockControlled(p),out=controlled&&(+p.stock||0)<=0;
+    return `<button class="pos-product" type="button" ${out?'disabled':''} onclick="addToCart('${p.id}')"><b>${esc(p.name)}</b><small>${esc(p.category)}${p.sku?' • '+esc(p.sku):''}</small><span class="pos-price">${money(p.sell)}</span><small>${controlled?'Stock: '+p.stock:( 'Service • no stock tracking')}</small></button>`;
+  }).join(''):'<div class="empty">No matching product found.</div>';
+}
+function renderCart(){
+  let area=$('posCartArea');
+  $('posCartCount').textContent=cart.reduce((sum,item)=>sum+(+item.qty||0),0)+' item(s)';
+  if(!cart.length){area.innerHTML='<div class="pos-cart-empty">🛒<br><br>Add a product or service from the left panel.</div>'}
+  else{
+    area.innerHTML=`<div style="overflow:auto"><table class="cart-table"><thead><tr><th>Item</th><th>Qty</th><th>Amount</th><th></th></tr></thead><tbody>${cart.map(item=>`<tr><td><span class="cart-item-name">${esc(item.name)}</span><span class="cart-item-price">${money(item.price)} each</span></td><td><input class="cart-qty" type="number" min="1" step="1" value="${item.qty}" onchange="setCartQty('${item.productId}',this.value)"></td><td class="money">${money(item.price*item.qty)}</td><td><button class="cart-remove" type="button" onclick="removeCartItem('${item.productId}')">×</button></td></tr>`).join('')}</tbody></table></div>`;
+  }
+  $('saleSubtotal').textContent=money(cartSubtotal());
+  $('saleTotal').textContent=money(cartTotal());
+}
+function renderSales(){
+  let list=state.s;
+  $('salesBody').innerHTML=list.length?list.map(s=>`<tr><td class="money">${esc(s.id)}</td><td>${disp(s.date)}</td><td><b>${esc(s.customer||'Walk-in')}</b>${s.number?'<br><small>'+esc(s.number)+'</small>':''}</td><td>${esc(s.payment)}</td><td>${s.items.map(i=>esc(i.name)+' ×'+i.qty).join('<br>')}</td><td>${money(s.discount)}</td><td class="money">${money(s.total)}</td><td><span class="sale-status ${s.status==='Completed'?'sale-completed':'sale-void'}">${s.status}</span></td><td>${s.status==='Completed'?`<button class="btn secondary" style="padding:6px 8px;color:#b54747" onclick="voidSale('${s.id}')">Void</button>`:'—'}</td></tr>`).join(''):'<tr><td colspan="9" class="empty">No sales yet. Add products to cart and complete your first sale.</td></tr>';
+}
+function addToCart(id){
+  let p=state.p.find(x=>x.id===id);
+  if(!p)return;
+  let existing=cart.find(x=>x.productId===id);
+  if(stockControlled(p)&&(+p.stock||0)<=0){toast('This product is out of stock.',0);return}
+  if(existing){
+    if(stockControlled(p)&&existing.qty>=p.stock){toast('Cart quantity cannot exceed current stock.',0);return}
+    existing.qty++;
+  }else cart.push({productId:p.id,name:p.name,price:+p.sell||0,qty:1,service:!stockControlled(p)});
+  $('saleErr').style.display='none';
+  renderCart();
+}
+function setCartQty(id,value){
+  let item=cart.find(x=>x.productId===id),p=state.p.find(x=>x.id===id),qty=Math.max(1,Math.floor(+value||1));
+  if(!item||!p)return;
+  if(stockControlled(p)&&qty>p.stock){toast('Only '+p.stock+' unit(s) available.',0);qty=p.stock||1}
+  item.qty=qty;
+  renderCart();
+}
+function removeCartItem(id){cart=cart.filter(x=>x.productId!==id);renderCart()}
+function clearCart(){
+  if(!cart.length)return;
+  if(!confirm('Clear all items from this sale?'))return;
+  cart=[];$('saleDiscount').value=0;renderCart();toast('Cart cleared.')
+}
+function saveSaleDetails(){localStorage.setItem(KEY+'_sale_draft',JSON.stringify({date:$('saleDate').value,payment:$('salePayment').value,customer:$('saleCustomer').value,number:$('saleNumber').value,reference:$('saleReference').value,notes:$('saleNotes').value,discount:$('saleDiscount').value}));toast('Sale details saved on this device.')}
+function loadSaleDetails(){try{let d=JSON.parse(localStorage.getItem(KEY+'_sale_draft')||'{}');$('saleDate').value=d.date||iso();$('salePayment').value=d.payment||'Cash';$('saleCustomer').value=d.customer||'';$('saleNumber').value=d.number||'';$('saleReference').value=d.reference||'';$('saleNotes').value=d.notes||'';$('saleDiscount').value=d.discount||0}catch(e){$('saleDate').value=iso()}}
+function completeSale(){
+  let err=$('saleErr'),date=$('saleDate').value,payment=$('salePayment').value,total=cartTotal();
+  if(!cart.length){err.textContent='Add at least one product or service to the cart.';err.style.display='block';return}
+  if(!date){err.textContent='Please choose a sale date.';err.style.display='block';return}
+  if(total<=0){err.textContent='Sale total must be higher than zero.';err.style.display='block';return}
+  for(let item of cart){let p=state.p.find(x=>x.id===item.productId);if(!p){err.textContent='One cart item is no longer available.';err.style.display='block';return}if(stockControlled(p)&&item.qty>p.stock){err.textContent=p.name+' has only '+p.stock+' unit(s) in stock.';err.style.display='block';return}}
+  let compact=date.replaceAll('-',''),count=state.s.filter(s=>s.id.includes(compact)).length+1,id='SALE-'+compact+'-'+String(count).padStart(3,'0');
+  let sale={id,date,payment,customer:$('saleCustomer').value.trim(),number:$('saleNumber').value.trim(),reference:$('saleReference').value.trim(),notes:$('saleNotes').value.trim(),items:cart.map(item=>({...item})),subtotal:+cartSubtotal().toFixed(2),discount:+cartDiscount().toFixed(2),total:+total.toFixed(2),status:'Completed'};
+  for(let item of sale.items){let p=state.p.find(x=>x.id===item.productId);if(stockControlled(p)){p.stock=+p.stock-item.qty;state.m.unshift({id:'MOV-'+compact+'-'+String(state.m.filter(m=>m.id.includes(compact)).length+1).padStart(3,'0'),date,productId:p.id,productName:p.name,type:'Stock Out',qty:item.qty,stockAfter:p.stock,reference:id,notes:'POS Sale',status:'Completed'})}}
+  let wallet=payment==='Cash'?'cash':payment==='GCash'?'gcash':payment==='Maya'?'maya':'bank';
+  state.b[wallet]=+(state.b[wallet]+sale.total).toFixed(2);
+  state.s.unshift(sale);if(sale.customer)syncCustomer(sale.customer,sale.number);save();cart=[];$('saleDiscount').value=0;$('saleCustomer').value='';$('saleNumber').value='';$('saleReference').value='';$('saleNotes').value='';$('saleErr').style.display='none';render();toast('Sale completed: '+id)
+}
+function voidSale(id){
+  let sale=state.s.find(x=>x.id===id);
+  if(!sale||!confirm('Void this sale? Payment and stock will be reversed.'))return;
+  let wallet=sale.payment==='Cash'?'cash':sale.payment==='GCash'?'gcash':sale.payment==='Maya'?'maya':'bank';
+  state.b[wallet]=+(state.b[wallet]-sale.total).toFixed(2);
+  let compact=sale.date.replaceAll('-','');
+  for(let item of sale.items){let p=state.p.find(x=>x.id===item.productId);if(p&&stockControlled(p)){p.stock=+p.stock+item.qty;state.m.unshift({id:'MOV-'+compact+'-'+String(state.m.filter(m=>m.id.includes(compact)).length+1).padStart(3,'0'),date:sale.date,productId:p.id,productName:p.name,type:'Stock In',qty:item.qty,stockAfter:p.stock,reference:id,notes:'Sale void reversal',status:'Completed'})}}
+  sale.status='Voided';save();render();toast('Sale voided. Payment and stock reversed.')
+}
+window.addToCart=addToCart;window.setCartQty=setCartQty;window.removeCartItem=removeCartItem;window.voidSale=voidSale;
+function renderPOS(){renderPOSProducts();renderCart();renderSales()}
+function customerKey(name,number){return ((number||'').replace(/\D/g,'')||String(name||'').trim().toLowerCase())}
+function syncCustomer(name,number=''){
+  name=(name||'').trim();number=(number||'').trim();if(!name)return null;
+  let key=customerKey(name,number),c=state.c.find(x=>customerKey(x.name,x.number)===key||((x.name||'').trim().toLowerCase()===name.toLowerCase()&&name));
+  if(!c){c={id:'CUS-'+String(state.c.length+1).padStart(3,'0'),name,number,email:'',address:'',notes:'',createdAt:Date.now()};state.c.unshift(c)}
+  else if(number&&!c.number)c.number=number;
+  return c;
+}
+function jobPaid(job){return (job.payments||[]).reduce((sum,p)=>sum+(+p.amount||0),0)}
+function jobBalance(job){return Math.max(0,(+job.total||0)-jobPaid(job))}
+function jobStatusClass(status){return status==='Pending'?'job-pending':status==='In Progress'?'job-progress':status==='Ready'?'job-ready':status==='Completed'?'job-completed':'job-cancelled'}
+function customerSales(c){return state.s.filter(s=>s.status==='Completed'&&((c.number&&s.number&&c.number===s.number)||((s.customer||'').trim().toLowerCase()===(c.name||'').trim().toLowerCase()))).reduce((sum,s)=>sum+(+s.total||0),0)}
+function customerJobs(c){return state.j.filter(j=>j.customerId===c.id||((j.customerName||'').trim().toLowerCase()===(c.name||'').trim().toLowerCase()&&(c.number?j.customerNumber===c.number:true)))}
+function populateCustomerOptions(){
+  let select=$('jobCustomerSelect'),value=select.value;
+  select.innerHTML='<option value="">New / Walk-in Customer</option>'+state.c.map(c=>`<option value="${c.id}">${esc(c.name)}${c.number?' • '+esc(c.number):''}</option>`).join('');
+  if(value)select.value=value;
+}
+function filteredCustomers(){
+  let q=$('custSearch').value.toLowerCase(),filter=$('custJobFilter').value,sort=$('custSort').value;
+  let list=state.c.filter(c=>{let jobs=customerJobs(c),balance=jobs.filter(j=>j.status!=='Cancelled').reduce((sum,j)=>sum+jobBalance(j),0);return(!q||[c.name,c.number,c.email,c.address,c.notes].join(' ').toLowerCase().includes(q))&&(!filter||(filter==='withJobs'&&jobs.length)||(filter==='withBalance'&&balance>0))});
+  if(sort==='name')list.sort((a,b)=>a.name.localeCompare(b.name));else if(sort==='balance')list.sort((a,b)=>customerJobs(b).reduce((s,j)=>s+jobBalance(j),0)-customerJobs(a).reduce((s,j)=>s+jobBalance(j),0));else list.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+  return list;
+}
+function renderCustomers(){
+  let list=filteredCustomers(),withJobs=state.c.filter(c=>customerJobs(c).length).length,outstanding=state.j.filter(j=>j.status!=='Cancelled').reduce((sum,j)=>sum+jobBalance(j),0);
+  $('custCount').textContent=state.c.length;$('custWithJobs').textContent=withJobs;$('custOutstanding').textContent=money(outstanding);populateCustomerOptions();
+  $('customerBody').innerHTML=list.length?list.map(c=>{let jobs=customerJobs(c),balance=jobs.filter(j=>j.status!=='Cancelled').reduce((sum,j)=>sum+jobBalance(j),0);return`<tr><td><span class="customer-name">${esc(c.name)}</span>${c.address?`<span class="customer-meta">${esc(c.address)}</span>`:''}</td><td>${esc(c.number||'—')}${c.email?`<span class="customer-meta">${esc(c.email)}</span>`:''}</td><td class="money">${money(customerSales(c))}</td><td>${jobs.length}</td><td class="${balance>0?'balance-due':'balance-paid'}">${money(balance)}</td><td><div class="job-actions"><button class="btn secondary" onclick="editCustomer('${c.id}')">Edit</button><button class="btn secondary" onclick="newJobForCustomer('${c.id}')">New Job</button></div></td></tr>`}).join(''):'<tr><td colspan="6" class="empty">No customers yet. Add a customer, complete a POS sale with a name, or create a job order.</td></tr>'
+}
+function filteredJobs(){
+  let q=$('jobSearch').value.toLowerCase(),status=$('jobStatusFilter').value,due=$('jobDueFilter').value,today=iso(),soon=new Date();soon.setDate(soon.getDate()+7);let soonDate=soon.toISOString().slice(0,10);
+  return state.j.filter(j=>{let matches=(!q||[j.id,j.customerName,j.customerNumber,j.title,j.reference,j.notes].join(' ').toLowerCase().includes(q))&&(!status||j.status===status);if(!matches)return false;if(due==='soon')return j.dueDate&&j.dueDate>=today&&j.dueDate<=soonDate&&j.status!=='Completed'&&j.status!=='Cancelled';if(due==='overdue')return j.dueDate&&j.dueDate<today&&j.status!=='Completed'&&j.status!=='Cancelled';return true})
+}
+function renderJobs(){
+  let list=filteredJobs(),open=state.j.filter(j=>['Pending','In Progress','Ready'].includes(j.status)),balance=open.reduce((sum,j)=>sum+jobBalance(j),0),soon=new Date();soon.setDate(soon.getDate()+7);let soonDate=soon.toISOString().slice(0,10),dueSoon=open.filter(j=>j.dueDate&&j.dueDate>=iso()&&j.dueDate<=soonDate).length,done=state.j.filter(j=>j.status==='Completed').length;
+  $('jobOpenCount').textContent=open.length;$('jobBalanceTotal').textContent=money(balance);$('jobDueSoon').textContent=dueSoon;$('jobCompletedCount').textContent=done;
+  $('jobBody').innerHTML=list.length?list.map(j=>{let paid=jobPaid(j),bal=jobBalance(j);return`<tr><td class="money">${esc(j.id)}</td><td>${j.dueDate?disp(j.dueDate):'—'}</td><td><b>${esc(j.customerName)}</b>${j.customerNumber?`<span class="customer-meta">${esc(j.customerNumber)}</span>`:''}</td><td><b>${esc(j.title)}</b><span class="customer-meta">${esc(j.category||'Other')}</span></td><td class="money">${money(j.total)}</td><td>${money(paid)}</td><td class="${bal>0?'balance-due':'balance-paid'}">${money(bal)}</td><td><span class="job-status ${jobStatusClass(j.status)}">${esc(j.status)}</span></td><td>${j.status==='Cancelled'?'—':`<div class="job-actions"><button class="btn secondary" onclick="openJobPayment('${j.id}')" ${bal<=0?'disabled':''}>Payment</button><button class="btn secondary" onclick="openJobUpdate('${j.id}')">Update</button><button class="btn secondary" style="color:#b54747" onclick="cancelJob('${j.id}')">Cancel</button></div>`}</td></tr>`}).join(''):'<tr><td colspan="9" class="empty">No job orders yet. Tap Add Job Order to create your first one.</td></tr>'
+}
+function openCustomerModal(id=''){
+  let c=state.c.find(x=>x.id===id);$('customerForm').reset();$('customerForm').dataset.editId=id||'';$('customerModalTitle').textContent=c?'Edit Customer':'Add Customer';$('custErr').style.display='none';
+  if(c){$('custName').value=c.name;$('custNumber').value=c.number||'';$('custEmail').value=c.email||'';$('custAddress').value=c.address||'';$('custNotes').value=c.notes||''}
+  show('customerModal');setTimeout(()=>$('custName').focus(),100)
+}
+function editCustomer(id){openCustomerModal(id)}window.editCustomer=editCustomer;
+function newJobForCustomer(id){openJobModal(id)}window.newJobForCustomer=newJobForCustomer;
+function openJobModal(customerId=''){
+  $('jobForm').reset();$('jobForm').dataset.editId='';$('jobModalTitle').textContent='Add Job Order';$('jobDate').value=iso();$('jobStatus').value='Pending';$('jobTotal').value=0;$('jobDeposit').value=0;$('jobErr').style.display='none';populateCustomerOptions();$('jobCustomerSelect').value=customerId||'';if(customerId){let c=state.c.find(x=>x.id===customerId);if(c){$('jobCustomerName').value=c.name;$('jobCustomerNumber').value=c.number||''}}show('jobModal');setTimeout(()=>$('jobTitle').focus(),100)
+}
+function openJobPayment(id){
+  let j=state.j.find(x=>x.id===id);if(!j)return;$('jobPaymentForm').reset();$('jobPaymentForm').dataset.jobId=id;$('jobPayDate').value=iso();$('jobPayAmount').value=jobBalance(j).toFixed(2);$('jobPayErr').style.display='none';$('jobPaymentInfo').textContent='Remaining balance: '+money(jobBalance(j))+'. Payment will add to the selected wallet.';show('jobPaymentModal');setTimeout(()=>$('jobPayAmount').focus(),100)
+}
+function openJobUpdate(id){
+  let j=state.j.find(x=>x.id===id);if(!j)return;$('jobUpdateForm').dataset.jobId=id;$('jobUpdateStatus').value=j.status;$('jobUpdateDue').value=j.dueDate||'';$('jobUpdateTotal').value=j.total;$('jobUpdateNotes').value=j.notes||'';$('jobUpdateErr').style.display='none';show('jobUpdateModal')
+}
+function walletFor(method){return method==='Cash'?'cash':method==='GCash'?'gcash':method==='Maya'?'maya':'bank'}
+function cancelJob(id){
+  let j=state.j.find(x=>x.id===id);if(!j)return;
+  let paid=jobPaid(j),message=paid>0?'Cancel this job and reverse '+money(paid)+' of recorded payments to their original wallets?':'Cancel this job order?';
+  if(!confirm(message))return;
+  (j.payments||[]).forEach(p=>{let k=walletFor(p.method);state.b[k]=+(state.b[k]-(+p.amount||0)).toFixed(2)});
+  j.status='Cancelled';j.cancelledAt=Date.now();save();render();toast('Job order cancelled. Recorded payments reversed.')
+}
+function renderCustomersAndJobs(){renderCustomers();renderJobs()}
+function monthStart(){let d=new Date(),z=d.getTimezoneOffset();return new Date(d.getFullYear(),d.getMonth(),1).toISOString().slice(0,10)}
+function isDateInRange(date,from,to){return !!date&&(!from||date>=from)&&(!to||date<=to)}
+function currentReportRange(){return{from:$('reportFrom').value,to:$('reportTo').value}}
+function reportData(){
+  let {from,to}=currentReportRange();
+  let sales=state.s.filter(s=>s.status==='Completed'&&isDateInRange(s.date,from,to));
+  let expenses=state.e.filter(e=>e.status==='Completed'&&isDateInRange(e.date,from,to));
+  let fees=state.t.filter(t=>t.status==='Completed'&&isDateInRange(t.date,from,to));
+  let jobPayments=[];
+  state.j.filter(j=>j.status!=='Cancelled').forEach(j=>(j.payments||[]).forEach(p=>{if(isDateInRange(p.date,from,to))jobPayments.push({...p,jobId:j.id,customer:j.customerName,title:j.title})}));
+  return{from,to,sales,expenses,fees,jobPayments}
+}
+function reportRows(data){
+  let rows=[];
+  data.sales.forEach(s=>rows.push({date:s.date,type:'POS Sale',details:(s.customer||'Walk-in')+' • '+s.items.map(i=>i.name+' ×'+i.qty).join(', '),source:s.payment,amount:+s.total||0}));
+  data.jobPayments.forEach(p=>rows.push({date:p.date,type:'Job Payment',details:(p.customer||'Walk-in')+' • '+(p.title||p.jobId),source:p.method,amount:+p.amount||0}));
+  data.fees.forEach(t=>{if((+t.fee||0)>0)rows.push({date:t.date,type:'Cash I/O Fee',details:t.type+' • '+t.platform+(t.clientName?' • '+t.clientName:''),source:t.platform,amount:+t.fee||0})});
+  data.expenses.forEach(e=>rows.push({date:e.date,type:'Expense',details:e.category+(e.payee?' • '+e.payee:''),source:e.source,amount:-(+e.amount||0)}));
+  return rows.sort((a,b)=>b.date.localeCompare(a.date))
+}
+function chartRows(target, rows, color=''){
+  let el=$(target);
+  if(!rows.length){el.innerHTML='<div class="report-empty">No report data for this period yet.</div>';return}
+  let max=Math.max(...rows.map(r=>Math.abs(+r.value||0)),1);
+  el.innerHTML=rows.map(r=>`<div class="report-row"><span><b>${esc(r.label)}</b>${r.sub?`<small>${esc(r.sub)}</small>`:''}</span><div class="bar-track"><div class="bar-fill ${r.color||color}" style="width:${Math.max(2,Math.round(Math.abs(r.value)/max*100))}%"></div></div><span class="report-total">${money(r.value)}</span></div>`).join('')
+}
+function renderReports(){
+  if(!$('reportFrom').value||!$('reportTo').value){$('reportFrom').value=monthStart();$('reportTo').value=iso()}
+  let data=reportData(),salesTotal=data.sales.reduce((sum,s)=>sum+(+s.total||0),0),jobTotal=data.jobPayments.reduce((sum,p)=>sum+(+p.amount||0),0),feeTotal=data.fees.reduce((sum,t)=>sum+(+t.fee||0),0),expenseTotal=data.expenses.reduce((sum,e)=>sum+(+e.amount||0),0),net=salesTotal+jobTotal+feeTotal-expenseTotal;
+  $('reportPeriod').textContent=(data.from?disp(data.from):'All time')+' to '+(data.to?disp(data.to):'Today');
+  $('repSales').textContent=money(salesTotal);$('repSalesCount').textContent=data.sales.length+' completed sale(s)';
+  $('repJobPayments').textContent=money(jobTotal);$('repJobPaymentsCount').textContent=data.jobPayments.length+' payment(s) collected';
+  $('repFees').textContent=money(feeTotal);$('repFeesCount').textContent=data.fees.filter(t=>(+t.fee||0)>0).length+' fee transaction(s)';
+  $('repExpenses').textContent=money(expenseTotal);$('repExpensesCount').textContent=data.expenses.length+' recorded expense(s)';
+  $('repNet').textContent=money(net);
+
+  let dates=new Set([...data.sales.map(s=>s.date),...data.expenses.map(e=>e.date),...data.fees.map(t=>t.date),...data.jobPayments.map(p=>p.date)]);
+  let daily=[...dates].sort().slice(-14).map(date=>{
+    let income=data.sales.filter(s=>s.date===date).reduce((sum,s)=>sum+(+s.total||0),0)+data.jobPayments.filter(p=>p.date===date).reduce((sum,p)=>sum+(+p.amount||0),0)+data.fees.filter(t=>t.date===date).reduce((sum,t)=>sum+(+t.fee||0),0);
+    let expense=data.expenses.filter(e=>e.date===date).reduce((sum,e)=>sum+(+e.amount||0),0);
+    return{date,income,expense}
+  });
+  let dailyEl=$('dailyReportChart');
+  if(!daily.length)dailyEl.innerHTML='<div class="report-empty">No transactions for this period yet.</div>';
+  else{
+    let max=Math.max(...daily.flatMap(d=>[d.income,d.expense]),1);
+    dailyEl.innerHTML=daily.map(d=>`<div class="report-row"><span><b>${disp(d.date)}</b><small>Income ${money(d.income)} • Expense ${money(d.expense)}</small></span><div><div class="bar-track" title="Income"><div class="bar-fill" style="width:${Math.max(2,Math.round(d.income/max*100))}%"></div></div><div class="bar-track" style="margin-top:5px" title="Expenses"><div class="bar-fill orange" style="width:${Math.max(2,Math.round(d.expense/max*100))}%"></div></div></div><span class="report-total">${money(d.income-d.expense)}</span></div>`).join('');
+  }
+
+  let payment={Cash:0,GCash:0,Maya:0,'Bank Transfer':0};
+  data.sales.forEach(s=>payment[s.payment]=(payment[s.payment]||0)+(+s.total||0));
+  data.jobPayments.forEach(p=>payment[p.method]=(payment[p.method]||0)+(+p.amount||0));
+  chartRows('paymentMixChart',Object.entries(payment).filter(([,value])=>value>0).map(([label,value],idx)=>({label,value,color:['','orange','yellow','navy'][idx]})));
+
+  let items={};
+  data.sales.forEach(s=>s.items.forEach(item=>{items[item.name]=(items[item.name]||0)+(+item.qty||0)}));
+  chartRows('topItemsChart',Object.entries(items).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([label,value])=>({label,value,sub:value+' unit(s) sold'})));
+
+  let expenseCats={};
+  data.expenses.forEach(e=>expenseCats[e.category]=(expenseCats[e.category]||0)+(+e.amount||0));
+  chartRows('expenseBreakdownChart',Object.entries(expenseCats).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([label,value],idx)=>({label,value,color:['orange','yellow','navy',''][idx%4]})));
+
+  let rows=reportRows(data);
+  $('reportSummaryBody').innerHTML=rows.length?rows.map(r=>`<tr><td>${disp(r.date)}</td><td><b>${esc(r.type)}</b></td><td>${esc(r.details)}</td><td>${esc(r.source)}</td><td class="${r.amount<0?'balance-due':'money'}">${r.amount<0?'-':''}${money(Math.abs(r.amount))}</td></tr>`).join(''):'<tr><td colspan="5" class="empty">No completed transactions found for this date range.</td></tr>';
+}
+function exportReportCSV(){
+  let data=reportData(),rows=reportRows(data),{from,to}=currentReportRange();
+  if(!rows.length){toast('No report records to export.',0);return}
+  let lines=[['PrintShop POS Report'],['From',from||'All time'],['To',to||'Today'],[],['Date','Type','Details','Payment / Source','Amount']];
+  rows.forEach(r=>lines.push([r.date,r.type,r.details,r.source,r.amount]));
+  let csv=lines.map(row=>row.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(',')).join('\n');
+  let blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='PrintShop_POS_Report_'+(from||'all')+'_to_'+(to||'today')+'.csv';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);toast('Report CSV exported.')
+}
+function daysFromToday(days){let d=new Date();d.setDate(d.getDate()+days);let z=d.getTimezoneOffset();return new Date(d-z*60000).toISOString().slice(0,10)}
+function quoteSubtotal(){return quoteCart.reduce((sum,item)=>sum+(+item.qty||0)*(+item.price||0),0)}
+function quoteDiscount(){return Math.max(0,Math.min(+( $('quoteDiscount')?.value || 0),quoteSubtotal()))}
+function quoteTotal(){return Math.max(0,quoteSubtotal()-quoteDiscount())}
+function quoteStatusClass(status){return status==='Draft'?'quote-draft':status==='Sent'?'quote-sent':status==='Approved'?'quote-approved':status==='Converted'?'quote-converted':'quote-expired'}
+function quoteProductOptions(){
+  let select=$('quoteProductSelect'),current=select.value;
+  select.innerHTML='<option value="">Select product / service</option>'+state.p.map(p=>`<option value="${p.id}">${esc(p.name)} • ${money(p.sell)}</option>`).join('');
+  if(current)select.value=current;
+}
+function renderQuoteItems(){
+  let body=$('quoteItemsBody');
+  body.innerHTML=quoteCart.length?quoteCart.map(item=>`<tr><td><b>${esc(item.name)}</b>${item.sku?`<span class="customer-meta">${esc(item.sku)}</span>`:''}</td><td><input class="quote-line-input" type="number" inputmode="numeric" min="1" step="1" value="${item.qty}" onchange="setQuoteQty('${item.lineId}',this.value)"></td><td><input class="quote-line-input" type="number" inputmode="decimal" min="0" step=".01" value="${item.price}" onchange="setQuotePrice('${item.lineId}',this.value)"></td><td class="money">${money(item.qty*item.price)}</td><td><button class="cart-remove" type="button" onclick="removeQuoteItem('${item.lineId}')">×</button></td></tr>`).join(''):'<tr><td colspan="5" class="empty">No items yet. Add a saved product/service or a custom line item.</td></tr>';
+  $('quoteSubtotal').textContent=money(quoteSubtotal());
+  $('quoteTotal').textContent=money(quoteTotal());
+}
+function addQuoteProduct(){
+  let id=$('quoteProductSelect').value,p=state.p.find(x=>x.id===id);
+  if(!p){toast('Choose a product or service first.',0);return}
+  let existing=quoteCart.find(x=>x.productId===p.id);
+  if(existing)existing.qty++;
+  else quoteCart.push({lineId:'QL-'+Date.now()+'-'+Math.random().toString(16).slice(2),productId:p.id,name:p.name,sku:p.sku||'',qty:1,price:+p.sell||0});
+  $('quoteProductSelect').value='';
+  renderQuoteItems();
+}
+function addQuoteCustom(){
+  let name=$('quoteCustomName').value.trim(),qty=Math.max(1,Math.floor(+$('quoteCustomQty').value||1)),price=Math.max(0,+(+$('quoteCustomPrice').value||0));
+  if(!name){toast('Enter a custom item name first.',0);return}
+  quoteCart.push({lineId:'QL-'+Date.now()+'-'+Math.random().toString(16).slice(2),productId:'',name,sku:'Custom item',qty,price:+price.toFixed(2)});
+  $('quoteCustomName').value='';$('quoteCustomQty').value=1;$('quoteCustomPrice').value=0;
+  renderQuoteItems();
+}
+function setQuoteQty(lineId,value){let item=quoteCart.find(x=>x.lineId===lineId);if(!item)return;item.qty=Math.max(1,Math.floor(+value||1));renderQuoteItems()}
+function setQuotePrice(lineId,value){let item=quoteCart.find(x=>x.lineId===lineId);if(!item)return;item.price=Math.max(0,+(+value||0));renderQuoteItems()}
+function removeQuoteItem(lineId){quoteCart=quoteCart.filter(x=>x.lineId!==lineId);renderQuoteItems()}
+window.setQuoteQty=setQuoteQty;window.setQuotePrice=setQuotePrice;window.removeQuoteItem=removeQuoteItem;
+function populateQuoteCustomerOptions(){
+  let select=$('quoteCustomerSelect'),value=select.value;
+  select.innerHTML='<option value="">New / Walk-in Customer</option>'+state.c.map(c=>`<option value="${c.id}">${esc(c.name)}${c.number?' • '+esc(c.number):''}</option>`).join('');
+  if(value)select.value=value;
+}
+function quoteIsExpired(q){return q.status!=='Converted'&&q.validUntil&&q.validUntil<iso()}
+function normalizedQuoteStatus(q){return quoteIsExpired(q)?'Expired':q.status}
+function filteredQuotes(){
+  let q=($('quoteSearch').value||'').toLowerCase(),status=$('quoteStatusFilter').value,validity=$('quoteValidityFilter').value;
+  return state.q.filter(quote=>{let normalized=normalizedQuoteStatus(quote);return(!q||[quote.id,quote.customerName,quote.customerNumber,quote.title,quote.reference,quote.notes].join(' ').toLowerCase().includes(q))&&(!status||normalized===status)&&(!validity||(validity==='active'&&!quoteIsExpired(quote))||(validity==='expired'&&quoteIsExpired(quote)))}).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0))
+}
+function renderQuotes(){
+  let list=filteredQuotes(),forApproval=state.q.filter(q=>['Draft','Sent'].includes(normalizedQuoteStatus(q))).length,approvedValue=state.q.filter(q=>normalizedQuoteStatus(q)==='Approved').reduce((sum,q)=>sum+(+q.total||0),0),converted=state.q.filter(q=>q.status==='Converted').length;
+  $('quoteCount').textContent=state.q.length;$('quoteForApproval').textContent=forApproval;$('quoteApprovedValue').textContent=money(approvedValue);$('quoteConvertedCount').textContent=converted;populateQuoteCustomerOptions();quoteProductOptions();
+  $('quoteBody').innerHTML=list.length?list.map(q=>{let status=normalizedQuoteStatus(q),items=(q.items||[]).map(i=>esc(i.name)+' ×'+i.qty).join('<br>');return`<tr><td class="money">${esc(q.id)}</td><td>${disp(q.date)}${q.validUntil?`<span class="customer-meta">Valid: ${disp(q.validUntil)}</span>`:''}</td><td><b>${esc(q.customerName)}</b>${q.customerNumber?`<span class="customer-meta">${esc(q.customerNumber)}</span>`:''}</td><td><b>${esc(q.title)}</b><span class="customer-meta">${items||'—'}</span></td><td class="money">${money(q.total)}</td><td><span class="quote-status ${quoteStatusClass(status)}">${status}</span></td><td><div class="job-actions"><button class="btn secondary" onclick="previewQuote('${q.id}')">View</button>${q.status!=='Converted'?`<button class="btn secondary" onclick="editQuote('${q.id}')">Edit</button>`:''}${status==='Draft'||status==='Sent'?`<button class="btn secondary" onclick="approveQuote('${q.id}')">Approve</button>`:''}${status==='Approved'?`<button class="btn secondary" onclick="convertQuote('${q.id}')">Create Job</button>`:''}</div></td></tr>`}).join(''):'<tr><td colspan="7" class="empty">No quotations yet. Create your first formal quotation.</td></tr>';
+}
+function openQuoteModal(id=''){
+  let quote=state.q.find(x=>x.id===id);
+  $('quoteForm').reset();$('quoteForm').dataset.editId=id||'';$('quoteModalTitle').textContent=quote?'Edit Quotation':'Create Quotation';$('quoteErr').style.display='none';quoteCart=[];populateQuoteCustomerOptions();quoteProductOptions();
+  if(quote){
+    $('quoteDate').value=quote.date;$('quoteValidUntil').value=quote.validUntil||'';$('quoteStatus').value=['Draft','Sent','Approved'].includes(quote.status)?quote.status:'Draft';$('quoteCustomerSelect').value=quote.customerId||'';$('quoteCustomerName').value=quote.customerName||'';$('quoteCustomerNumber').value=quote.customerNumber||'';$('quoteTitle').value=quote.title||'';$('quoteDiscount').value=quote.discount||0;$('quoteEventDate').value=quote.eventDate||'';$('quoteReference').value=quote.reference||'';$('quoteNotes').value=quote.notes||'';quoteCart=(quote.items||[]).map(item=>({...item,lineId:item.lineId||('QL-'+Date.now()+'-'+Math.random().toString(16).slice(2))}));
+  }else{
+    $('quoteDate').value=iso();$('quoteValidUntil').value=daysFromToday(7);$('quoteStatus').value='Draft';$('quoteDiscount').value=0;
+  }
+  renderQuoteItems();show('quoteModal');setTimeout(()=>$('quoteTitle').focus(),100)
+}
+function editQuote(id){openQuoteModal(id)}window.editQuote=editQuote;
+function approveQuote(id){let q=state.q.find(x=>x.id===id);if(!q)return;if(!confirm('Mark '+q.id+' as Approved?'))return;q.status='Approved';save();render();toast('Quotation marked as approved.')}
+function previewQuote(id){
+  let q=state.q.find(x=>x.id===id);if(!q)return;
+  $('quotePreviewModal').dataset.quoteId=id;
+  let rows=(q.items||[]).map(i=>`<tr><td>${esc(i.name)}</td><td>${i.qty}</td><td>${money(i.price)}</td><td class="money">${money(i.qty*i.price)}</td></tr>`).join('');
+  $('quotePreviewContent').innerHTML=`<h3>QUOTATION</h3><p style="margin:4px 0 0;color:var(--mut);font-size:12px">${esc(q.id)} • Status: ${esc(normalizedQuoteStatus(q))}</p><div class="quote-meta"><div><b>Prepared For</b><br>${esc(q.customerName)}${q.customerNumber?'<br>'+esc(q.customerNumber):''}</div><div><b>Quotation Details</b><br>Date: ${disp(q.date)}<br>Valid Until: ${q.validUntil?disp(q.validUntil):'—'}${q.eventDate?'<br>Suggested Due/Event: '+disp(q.eventDate):''}</div></div><p style="margin:0 0 10px"><b>${esc(q.title)}</b>${q.reference?'<br><span style="font-size:11px;color:var(--mut)">Reference: '+esc(q.reference)+'</span>':''}</p><div style="overflow:auto"><table><thead><tr><th>Item / Service</th><th>Qty</th><th>Unit Price</th><th>Amount</th></tr></thead><tbody>${rows}</tbody></table></div><div class="quote-final"><div><span>Subtotal</span><b>${money(q.subtotal)}</b></div><div><span>Discount</span><b>${money(q.discount)}</b></div><div class="final-total"><span>Total</span><span>${money(q.total)}</span></div></div>${q.notes?`<div class="terms"><b>Notes / Terms</b><br>${esc(q.notes).replace(/\n/g,'<br>')}</div>`:''}`;
+  show('quotePreviewModal');
+}
+function printQuote(){
+  let content=$('quotePreviewContent').innerHTML;
+  let win=window.open('','_blank');
+  if(!win){toast('Your browser blocked the print window. Please allow pop-ups or open the page in your browser.',0);return}
+  win.document.write(`<!doctype html><html><head><title>Quotation</title><style>body{font-family:Arial,sans-serif;padding:28px;color:#17313E}h3{margin:0;color:#023047;font-size:27px}.quote-meta{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:17px 0;padding:14px;border:1px solid #dce8ed;border-radius:12px;background:#f9fdff;font-size:12px;line-height:1.55}table{width:100%;border-collapse:collapse;margin-top:12px}th{text-align:left;background:#f7fbfc;color:#57707b;text-transform:uppercase;font-size:10px;padding:10px;border-bottom:1px solid #dce8ed}td{padding:10px;border-bottom:1px solid #edf3f5;font-size:12px}.money{text-align:right;font-weight:bold}.quote-final{margin:16px 0 0 auto;max-width:300px}.quote-final div{display:flex;justify-content:space-between;padding:5px 0;font-size:12px}.final-total{padding-top:10px!important;margin-top:5px;border-top:2px solid #023047;font-size:17px!important;font-weight:900;color:#023047}.terms{margin-top:18px;padding-top:14px;border-top:1px dashed #dce8ed;font-size:11px;line-height:1.5;color:#6b7e88}@media print{body{padding:0}}</style></head><body>${content}</body></html>`);
+  win.document.close();setTimeout(()=>win.print(),350);
+}
+function convertQuote(id){
+  let q=state.q.find(x=>x.id===id);if(!q)return;
+  if(normalizedQuoteStatus(q)!=='Approved'){toast('Approve the quotation first before creating a job order.',0);return}
+  if(!confirm('Create a Job Order from '+q.id+'? This will not collect any payment yet.'))return;
+  let c=syncCustomer(q.customerName,q.customerNumber),date=iso(),compact=date.replaceAll('-',''),count=state.j.filter(j=>j.id.includes(compact)).length+1;
+  let job={id:'JOB-'+compact+'-'+String(count).padStart(3,'0'),date,dueDate:q.eventDate||'',customerId:c?.id||q.customerId||'',customerName:q.customerName,customerNumber:q.customerNumber||'',title:q.title,category:'Quotation',total:+q.total||0,reference:q.id,notes:'Converted from '+q.id+(q.notes?'\n'+q.notes:''),status:'Pending',payments:[]};
+  state.j.unshift(job);q.status='Converted';q.convertedJobId=job.id;q.convertedAt=Date.now();save();render();toast('Job order created: '+job.id)
+}
+window.previewQuote=previewQuote;window.approveQuote=approveQuote;window.convertQuote=convertQuote;
+function render(){renderDash();renderTable();renderExp();renderProducts();renderMovements();renderPOS();renderCustomersAndJobs();renderQuotes();renderReports()}
+function show(id){$(id).classList.add('show');document.body.style.overflow='hidden'}function hide(id){$(id).classList.remove('show');document.body.style.overflow=''}
+function calc(){let a=+$('amount').value||0,f=+$('fee').value||0,n=Math.max(0,a-f),t=$('type').value;$('net').textContent=money(n);$('netLabel').textContent=t==='Cash In'?'Client amount less service fee':'Amount you release to client';$('info').textContent=t==='Cash In'?'Customer gives you cash. You send the net amount from your selected platform to the customer.':'Customer sends the net amount through your selected platform. You release the client amount as cash.'}
+function openTx(type='Cash In'){$('txForm').reset();$('date').value=iso();$('type').value=type;$('fee').value=0;$('err').style.display='none';calc();show('txModal');setTimeout(()=>$('amount').focus(),100)}
+function key(p){return p==='GCash'?'gcash':p==='Maya'?'maya':'bank'}
+function bal(x,m=1){let k=key(x.platform),a=+x.amount*m,n=+x.net*m;if(x.type==='Cash In'){state.b.cash+=a;state.b[k]-=n}else{state.b.cash-=a;state.b[k]+=n}Object.keys(state.b).forEach(k=>state.b[k]=+(state.b[k].toFixed(2)))}
+function voidTx(id){let x=state.t.find(z=>z.id===id);if(!x||!confirm('Void this transaction and reverse balances?'))return;bal(x,-1);x.status='Voided';save();render();toast('Transaction voided and balances reversed.')}
+window.voidTx=voidTx;
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));$(b.dataset.p).classList.add('active');$('label').textContent=b.textContent.trim().replace(/^[^\w]+/,'');$('side').classList.remove('open')});
+$('menu').onclick=()=>$('side').classList.toggle('open');document.querySelectorAll('.add').forEach(b=>b.onclick=()=>openTx());document.querySelectorAll('.openIn').forEach(b=>b.onclick=()=>openTx('Cash In'));document.querySelectorAll('.openOut').forEach(b=>b.onclick=()=>openTx('Cash Out'));$('goCash').onclick=()=>document.querySelector('[data-p="cashio"]').click();
+['amount','fee'].forEach(x=>$(x).oninput=calc);$('type').onchange=calc;document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>hide(b.dataset.close));document.querySelectorAll('.modalbg').forEach(x=>x.onclick=e=>{if(e.target===x)hide(x.id)});
+$('txForm').onsubmit=e=>{e.preventDefault();let a=+$('amount').value||0,f=+$('fee').value||0;if(a<=0||f<0||f>a){$('err').textContent='Enter a valid amount. Service fee cannot exceed client amount.';$('err').style.display='block';return}let d=$('date').value, cnt=state.t.filter(x=>x.id.includes(d.replaceAll('-',''))).length+1,x={id:'CIO-'+d.replaceAll('-','')+'-'+String(cnt).padStart(3,'0'),date:d,platform:$('platform').value,type:$('type').value,amount:a,fee:f,net:+(a-f).toFixed(2),client:$('client').value.trim(),number:$('number').value.trim(),reference:$('reference').value.trim(),notes:$('notes').value.trim(),status:'Completed'};bal(x);state.t.unshift(x);save();render();hide('txModal');toast('Cash I/O transaction recorded.')};
+$('filter').onclick=renderTable;['search','fPlatform','fType'].forEach(x=>$(x).oninput=renderTable);$('reset').onclick=()=>{$('search').value=$('fPlatform').value=$('fType').value='';renderTable()};
+$('manage').onclick=()=>{['Cash','Gcash','Maya','Bank'].forEach(k=>$('open'+k).value=state.b[k.toLowerCase()]);show('floatModal')};$('floatForm').onsubmit=e=>{e.preventDefault();state.b.cash=+$('openCash').value||0;state.b.gcash=+$('openGcash').value||0;state.b.maya=+$('openMaya').value||0;state.b.bank=+$('openBank').value||0;save();render();hide('floatModal');toast('Current float updated.')};
+document.querySelectorAll('.addExp').forEach(b=>b.onclick=()=>{$('expenseForm').reset();$('expDate').value=iso();$('expErr').style.display='none';show('expenseModal');setTimeout(()=>$('expAmount').focus(),100)});
+$('expenseForm').onsubmit=e=>{e.preventDefault();let a=+$('expAmount').value||0;if(a<=0){$('expErr').textContent='Please enter a valid expense amount.';$('expErr').style.display='block';return}let d=$('expDate').value,k=$('expSource').value==='Cash'?'cash':$('expSource').value==='GCash'?'gcash':$('expSource').value==='Maya'?'maya':'bank',count=state.e.filter(x=>x.id.includes(d.replaceAll('-',''))).length+1,x={id:'EXP-'+d.replaceAll('-','')+'-'+String(count).padStart(3,'0'),date:d,category:$('expCategory').value,source:$('expSource').value,amount:+a.toFixed(2),payee:$('expPayee').value.trim(),reference:$('expReference').value.trim(),notes:$('expNotes').value.trim(),status:'Completed'};state.b[k]=+(state.b[k]-x.amount).toFixed(2);state.e.unshift(x);save();render();hide('expenseModal');toast('Expense saved successfully.')};
+$('expFilter').onclick=renderExp;['expSearch','expCategoryFilter','expSourceFilter'].forEach(x=>$(x).oninput=renderExp);$('expReset').onclick=()=>{$('expSearch').value=$('expCategoryFilter').value=$('expSourceFilter').value='';renderExp()};
+document.querySelectorAll('.addProduct').forEach(b=>b.onclick=()=>openProductModal());
+$('productForm').onsubmit=e=>{e.preventDefault();let name=$('prodName').value.trim(),stock=+$('prodStock').value||0,min=+$('prodMinStock').value||0;if(!name){$('prodErr').textContent='Please enter a product name.';$('prodErr').style.display='block';return}let edit=$('productForm').dataset.editId,p=state.p.find(x=>x.id===edit);if(p){p.name=name;p.category=$('prodCategory').value;p.sku=$('prodSku').value.trim();p.cost=+(+$('prodCost').value||0).toFixed(2);p.sell=+(+$('prodSell').value||0).toFixed(2);p.stock=Math.max(0,Math.floor(stock));p.minStock=Math.max(0,Math.floor(min));p.supplier=$('prodSupplier').value.trim();p.notes=$('prodNotes').value.trim();toast('Product updated.')}else{let id='PRD-'+String(state.p.length+1).padStart(3,'0');p={id,name,category:$('prodCategory').value,sku:$('prodSku').value.trim(),cost:+(+$('prodCost').value||0).toFixed(2),sell:+(+$('prodSell').value||0).toFixed(2),stock:Math.max(0,Math.floor(stock)),minStock:Math.max(0,Math.floor(min)),supplier:$('prodSupplier').value.trim(),notes:$('prodNotes').value.trim()};state.p.push(p);if(p.stock>0)state.m.unshift({id:'MOV-'+iso().replaceAll('-','')+'-'+String(state.m.length+1).padStart(3,'0'),date:iso(),productId:p.id,productName:p.name,type:'Stock In',qty:p.stock,stockAfter:p.stock,reference:'Opening stock',notes:'Created with product',status:'Completed'});toast('Product added successfully.')}save();render();hide('productModal')};
+document.querySelectorAll('.addStock').forEach(b=>b.onclick=()=>openStockModal());
+$('movType').onchange=()=>{$('stockInfo').textContent=$('movType').value==='Stock In'?'Stock In adds units to the selected product.':'Stock Out removes units from the selected product.'};
+$('stockForm').onsubmit=e=>{e.preventDefault();let pid=$('movProduct').value,qty=Math.floor(+$('movQty').value||0),type=$('movType').value,p=state.p.find(x=>x.id===pid);if(!p||qty<=0){$('movErr').textContent='Select a product and enter a valid quantity.';$('movErr').style.display='block';return}if(type==='Stock Out'&&qty>(+p.stock||0)){$('movErr').textContent='Stock Out quantity cannot be higher than current stock ('+p.stock+').' ;$('movErr').style.display='block';return}p.stock=type==='Stock In'?(+p.stock+qty):(+p.stock-qty);let d=$('movDate').value,m={id:'MOV-'+d.replaceAll('-','')+'-'+String(state.m.filter(x=>x.id.includes(d.replaceAll('-',''))).length+1).padStart(3,'0'),date:d,productId:p.id,productName:p.name,type,qty,stockAfter:p.stock,reference:$('movReference').value.trim(),notes:$('movNotes').value.trim(),status:'Completed'};state.m.unshift(m);save();render();hide('stockModal');toast(type+' saved. Current stock: '+p.stock)};
+$('prodFilter').onclick=renderProducts;['prodSearch','prodCategoryFilter','prodStatusFilter'].forEach(x=>$(x).oninput=renderProducts);$('prodReset').onclick=()=>{$('prodSearch').value=$('prodCategoryFilter').value=$('prodStatusFilter').value='';renderProducts()};
+$('movFilter').onclick=renderMovements;['movSearch','movTypeFilter','movProductFilter'].forEach(x=>$(x).oninput=renderMovements);$('movReset').onclick=()=>{$('movSearch').value=$('movTypeFilter').value=$('movProductFilter').value='';renderMovements()};
+$('posSearch').oninput=renderPOSProducts;
+$('saleDiscount').oninput=renderCart;
+$('clearCartBtn').onclick=clearCart;
+$('saveDraftBtn').onclick=saveSaleDetails;
+$('completeSaleBtn').onclick=completeSale;
+loadSaleDetails();
+
+document.querySelectorAll('.addCustomer').forEach(b=>b.onclick=()=>openCustomerModal());
+$('customerForm').onsubmit=e=>{e.preventDefault();let name=$('custName').value.trim();if(!name){$('custErr').textContent='Please enter a customer name.';$('custErr').style.display='block';return}let id=$('customerForm').dataset.editId,c=state.c.find(x=>x.id===id);if(c){c.name=name;c.number=$('custNumber').value.trim();c.email=$('custEmail').value.trim();c.address=$('custAddress').value.trim();c.notes=$('custNotes').value.trim();toast('Customer updated.')}else{let duplicate=state.c.find(x=>customerKey(x.name,x.number)===customerKey(name,$('custNumber').value.trim()));if(duplicate){$('custErr').textContent='This customer is already saved. You can search and edit the existing record.';$('custErr').style.display='block';return}state.c.unshift({id:'CUS-'+String(state.c.length+1).padStart(3,'0'),name,number:$('custNumber').value.trim(),email:$('custEmail').value.trim(),address:$('custAddress').value.trim(),notes:$('custNotes').value.trim(),createdAt:Date.now()});toast('Customer added successfully.')}save();render();hide('customerModal')};
+$('custFilter').onclick=renderCustomers;['custSearch','custJobFilter','custSort'].forEach(x=>$(x).oninput=renderCustomers);$('custReset').onclick=()=>{$('custSearch').value=$('custJobFilter').value='';$('custSort').value='recent';renderCustomers()};
+
+document.querySelectorAll('.addJob').forEach(b=>b.onclick=()=>openJobModal());
+$('jobCustomerSelect').onchange=()=>{let c=state.c.find(x=>x.id===$('jobCustomerSelect').value);if(c){$('jobCustomerName').value=c.name;$('jobCustomerNumber').value=c.number||''}};
+$('jobForm').onsubmit=e=>{e.preventDefault();let name=$('jobCustomerName').value.trim(),title=$('jobTitle').value.trim(),total=+(+$('jobTotal').value||0),deposit=+(+$('jobDeposit').value||0);if(!name||!title||total<=0){$('jobErr').textContent='Customer name, service/order, and a valid total are required.';$('jobErr').style.display='block';return}if(deposit<0||deposit>total){$('jobErr').textContent='Initial payment cannot be greater than total amount.';$('jobErr').style.display='block';return}let c=syncCustomer(name,$('jobCustomerNumber').value.trim()),date=$('jobDate').value,compact=date.replaceAll('-',''),count=state.j.filter(j=>j.id.includes(compact)).length+1,j={id:'JOB-'+compact+'-'+String(count).padStart(3,'0'),date,dueDate:$('jobDueDate').value,customerId:c?.id||'',customerName:name,customerNumber:$('jobCustomerNumber').value.trim(),title,category:$('jobCategory').value,total:+total.toFixed(2),reference:$('jobReference').value.trim(),notes:$('jobNotes').value.trim(),status:$('jobStatus').value,payments:[]};if(deposit>0){let payment={date,amount:+deposit.toFixed(2),method:$('jobPayment').value,reference:$('jobReference').value.trim(),notes:'Initial payment'};j.payments.push(payment);let k=walletFor(payment.method);state.b[k]=+(state.b[k]+payment.amount).toFixed(2)}state.j.unshift(j);save();render();hide('jobModal');toast('Job order saved: '+j.id)};
+$('jobPaymentForm').onsubmit=e=>{e.preventDefault();let j=state.j.find(x=>x.id===$('jobPaymentForm').dataset.jobId),amount=+(+$('jobPayAmount').value||0);if(!j||amount<=0||amount>jobBalance(j)){$('jobPayErr').textContent='Payment must be more than zero and not higher than the remaining balance.';$('jobPayErr').style.display='block';return}let p={date:$('jobPayDate').value,amount:+amount.toFixed(2),method:$('jobPayMethod').value,reference:$('jobPayReference').value.trim(),notes:$('jobPayNotes').value.trim()};j.payments.push(p);let k=walletFor(p.method);state.b[k]=+(state.b[k]+p.amount).toFixed(2);save();render();hide('jobPaymentModal');toast('Job payment saved. Remaining balance: '+money(jobBalance(j)))};
+$('jobUpdateForm').onsubmit=e=>{e.preventDefault();let j=state.j.find(x=>x.id===$('jobUpdateForm').dataset.jobId),total=+(+$('jobUpdateTotal').value||0);if(!j||total<jobPaid(j)){$('jobUpdateErr').textContent='Job total cannot be lower than the amount already paid.';$('jobUpdateErr').style.display='block';return}j.status=$('jobUpdateStatus').value;j.dueDate=$('jobUpdateDue').value;j.total=+total.toFixed(2);j.notes=$('jobUpdateNotes').value.trim();save();render();hide('jobUpdateModal');toast('Job order updated.')};
+$('jobFilter').onclick=renderJobs;['jobSearch','jobStatusFilter','jobDueFilter'].forEach(x=>$(x).oninput=renderJobs);$('jobReset').onclick=()=>{$('jobSearch').value=$('jobStatusFilter').value=$('jobDueFilter').value='';renderJobs()};
+
+document.querySelectorAll('.addQuote').forEach(b=>b.onclick=()=>openQuoteModal());
+$('quoteCustomerSelect').onchange=()=>{let c=state.c.find(x=>x.id===$('quoteCustomerSelect').value);if(c){$('quoteCustomerName').value=c.name;$('quoteCustomerNumber').value=c.number||''}};
+$('addQuoteProductBtn').onclick=addQuoteProduct;$('addQuoteCustomBtn').onclick=addQuoteCustom;$('quoteDiscount').oninput=renderQuoteItems;
+$('quoteForm').onsubmit=e=>{e.preventDefault();let name=$('quoteCustomerName').value.trim(),title=$('quoteTitle').value.trim(),total=quoteTotal();if(!name||!title){$('quoteErr').textContent='Customer name and project/service are required.';$('quoteErr').style.display='block';return}if(!quoteCart.length){$('quoteErr').textContent='Add at least one quotation item.';$('quoteErr').style.display='block';return}if(total<=0){$('quoteErr').textContent='Quotation total must be higher than zero.';$('quoteErr').style.display='block';return}let date=$('quoteDate').value,valid=$('quoteValidUntil').value;if(valid&&date&&valid<date){$('quoteErr').textContent='Valid Until cannot be earlier than quotation date.';$('quoteErr').style.display='block';return}let c=syncCustomer(name,$('quoteCustomerNumber').value.trim()),edit=$('quoteForm').dataset.editId,q=state.q.find(x=>x.id===edit),record={date,validUntil:valid,status:$('quoteStatus').value,customerId:c?.id||'',customerName:name,customerNumber:$('quoteCustomerNumber').value.trim(),title,items:quoteCart.map(item=>({...item})),subtotal:+quoteSubtotal().toFixed(2),discount:+quoteDiscount().toFixed(2),total:+total.toFixed(2),eventDate:$('quoteEventDate').value,reference:$('quoteReference').value.trim(),notes:$('quoteNotes').value.trim()};
+if(q){Object.assign(q,record);toast('Quotation updated.')}else{let compact=date.replaceAll('-',''),count=state.q.filter(x=>x.id.includes(compact)).length+1;q={id:'QTN-'+compact+'-'+String(count).padStart(3,'0'),createdAt:Date.now(),...record};state.q.unshift(q);toast('Quotation saved: '+q.id)}save();render();hide('quoteModal')};
+$('quoteFilter').onclick=renderQuotes;['quoteSearch','quoteStatusFilter','quoteValidityFilter'].forEach(x=>$(x).oninput=renderQuotes);$('quoteReset').onclick=()=>{$('quoteSearch').value=$('quoteStatusFilter').value=$('quoteValidityFilter').value='';renderQuotes()};
+$('printQuoteBtn').onclick=printQuote;
+
+$('applyReportBtn').onclick=()=>{if($('reportFrom').value&&$('reportTo').value&&$('reportFrom').value>$('reportTo').value){toast('From Date cannot be after To Date.',0);return}renderReports()};
+$('resetReportBtn').onclick=()=>{$('reportFrom').value=monthStart();$('reportTo').value=iso();renderReports()};
+$('exportReportBtn').onclick=exportReportCSV;
+$('dateNow').textContent=new Date().toLocaleDateString('en-PH',{month:'short',day:'numeric',year:'numeric'});render();
+</script></body></html>
